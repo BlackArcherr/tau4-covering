@@ -1,0 +1,58 @@
+name: Verify formalization and preprint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      nine:
+        description: Rebuild the full nine-point resolution proof
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      RAYON_NUM_THREADS: "2"
+      LEAN_NUM_THREADS: "3"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: 'false'
+          use-mathlib-cache: 'false'
+      - name: Build and check theorem links, imports and axioms
+        run: scripts/verify.sh
+      - name: Check both LRAT certificates against the Lean formulas
+        run: |
+          for p in 3 4; do
+            lake env lean --run scripts/check-nine.lean check "$p" "verification/nine/case-$p.lrat"
+          done
+      - name: Install Bubblewrap
+        run: sudo apt-get update && sudo apt-get install -y bubblewrap
+      - name: Replay exports with all six kernels
+        run: |
+          for group in proofs paper supplement; do
+            "scripts/export-$group.sh"
+            lake check --paranoid --from-export=".lake/build/tau4-$group.ndjson"
+          done
+      - name: Build the unconditional nine-point theorem
+        if: inputs.nine
+        run: scripts/verify-nine.sh 1
+
+  pdf:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends texlive-latex-recommended lmodern
+      - run: paper/build.sh

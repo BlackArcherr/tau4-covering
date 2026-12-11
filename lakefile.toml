@@ -1,0 +1,14 @@
+name = "tau4-covering"
+version = "1.0.0"
+defaultTargets = ["Tau4Covering", "Tau4Appendices"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Tau4Covering"
+
+[[lean_lib]]
+name = "Tau4Appendices"

@@ -1,0 +1,1433 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=29mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{14,73,102}
+\usepackage[colorlinks,linkcolor=ink,urlcolor=ink,citecolor=ink,
+ pdftitle={Intersecting families with covering number at least four},
+ pdfauthor={Nikolay Russkin}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\M}{\mathcal M}
+\newcommand{\T}{\mathcal T}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\B}{\mathcal B}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\dif}{\setminus}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\repo}{https://github.com/BlackArcherr/tau4-covering}
+\newcommand{\src}[3]{\href{\repo/blob/v1.0.0/Tau4Covering/#1.lean\#L#3}{\texttt{\detokenize{#2}}}}
+\newcommand{\checked}[3]{\par\nobreak\smallskip{\footnotesize\noindent
+  \textcolor{ink}{Lean}\enspace\src{#1}{#2}{#3}\par}}
+\newcommand{\vnu}[2]{\nu_{#1}^{#2}}
+\newcommand{\starc}{\mathcal S}
+\newcommand{\defi}{\operatorname{def}}
+\newcommand{\ol}{\overline}
+\newcommand{\cstar}{C_4(n,k)}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\title{\bfseries Intersecting families with covering number\\ at least four}
+\author{Nikolay Russkin\\[2pt]\small\href{mailto:rnsrusskin@gmail.com}{\texttt{rnsrusskin@gmail.com}}}
+\date{December 2026\enspace$\cdot$\enspace\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Frankl, Ota and Tokushige determined the largest intersecting family of
+$k$-sets with covering number at least four for $k\ge9$ and sufficiently
+large ground sets. We prove that for $k\ge1000$ their construction is
+uniquely optimal on every ground set on which it fits, namely
+$n\ge3k-2$. We bound the loss for families contained in no copy of the
+construction and give an example within a constant factor of that bound.
+At the other end, for $n=2k+1+s$ and $k\ge10s+13$, we determine the
+maximum and characterize all maximizers. There are at least
+$\lfloor k/6\rfloor$ isomorphism classes. On $2k+1$ points we also
+obtain a pair of consecutive bounds on the core size for higher covering numbers
+under a divisibility assumption. For $8\mid k$ and $k\ge122$, at threshold five every maximizer
+has core size $14$ or $15$ at any maximum-degree point. The proofs are formalized in Lean~4.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} 05D05, 05B40.\\
+\textit{Formal proofs.} \href{\repo/tree/v1.0.0}{github.com/BlackArcherr/tau4-covering, v1.0.0}.
+
+
+\section{Results}
+
+A family $\F\subseteq\bin{[n]}k$ is \emph{intersecting} if every two of
+its members meet. A \emph{cover}, or transversal, is a set meeting all
+members. Write $\tau(\F)$ for the minimum size of a cover and
+$c(n,k,t)$ for the largest size of an intersecting family with
+$\tau(\F)\ge t$ when such families exist. Isomorphisms are permutations
+of the whole ground set.
+
+Take a centre $x$ and disjoint $(k-1)$-sets $X,Y,Z$ outside $x$.
+Mark two distinct points in each, with lower-case letters denoting the
+marked points. Put
+\[
+ \G_0=\{X\cup\{y_i\},\ Y\cup\{z_i\},\ Z\cup\{x_i\}: i=1,2\}.
+\]
+For a family $\G$ on $V=[n]\dif\{x\}$ let $\T_r(\G;V)$ denote its
+$r$-element covers in $V$. We write $\T(\G)$ when $r=k-1$ and $V$ is
+understood. Define the completion at $x$ by
+\[
+ \starc_x(\G)=\G\cup\{\{x\}\cup P:P\in\T(\G)\}.
+\]
+The Frankl--Ota--Tokushige family is $\cstar=\starc_x(\G_0)$.
+It requires $1+3(k-1)=3k-2$ points.
+
+\enlargethispage{0.6\baselineskip}
+\begin{theorem}\label{th:main}
+For $k\ge1000$ and $n\ge3k-2$,
+$c(n,k,4)=|\cstar|$. Equality holds precisely for the copies of
+$\cstar$.
+\end{theorem}
+\checked{Main}{attained_unique_maximum}{56}
+
+\newpage
+Throughout the paper we write
+\[
+ N=n-1,\quad r=k-1,\quad b=N-k,\quad
+ S=\bin Nr,\quad U=\bin br,
+ \quad T=\bin{b-1}{k-3}-\bin{b-k}{k-3}.
+\]
+A binomial coefficient is zero if its lower index is negative or exceeds
+its upper index. For $n\ge3k-2$, inclusion--exclusion gives
+\begin{equation}\label{eq:size}
+ |\cstar|=S-3\bin{N-r}r+3\bin{N-2r}r-\bin{N-3r}r+3T+6 .
+\end{equation}
+Indeed, the first four terms count $r$-sets meeting $X,Y,Z$.
+A cover missing $X$ contains $y_1,y_2$ and meets $Z$, giving $T$
+choices. The three ways to miss one block are disjoint.
+\checked{Paper}{Config.closed_size}{31}
+
+\begin{theorem}[Stability]\label{th:stable}
+Under the hypotheses on $n,k$ in Theorem~\ref{th:main}, let $\F$ be
+intersecting with $\tau(\F)\ge4$. If $\F$ is contained in no copy of
+$\cstar$, then
+\[
+ |\cstar|-|\F|\ \ge\
+ \begin{cases}
+  7U/10000 & 3k-2\le n\le12k,\\
+  T/2 & n\ge12k .
+ \end{cases}
+\]
+Both bounds apply at $12k$. In particular the loss is at least $T/1250$
+throughout. For every such $n,k$ there is a family outside all copies
+with loss exactly
+\[
+ D_2-1<T,\qquad D_2=\bin{b-2}{k-3}-\bin{b-k-1}{k-3}.
+\]
+\end{theorem}
+\checked{StabilityStatement}{sharp_stability}{13}
+{\footnotesize\noindent\src{SharpLinearMargin}{linear_stability_700}{262}.}
+{\footnotesize\noindent\src{Stability}{long_stability}{27},
+\src{Stability}{stability}{97}, \src{StabilityExample}{stability_example}{36}.}
+
+\begin{theorem}[The lower window]\label{th:window}
+Let $s\ge0$ be an integer, $n=2k+1+s$ and $k\ge10s+13$. Then
+\[
+ c(n,k,4)=S-6U+6 .
+\]
+The maximizers are precisely the completions of intersecting families
+of six $k$-sets on $V$ with covering number at least three. There are
+at least $\lfloor k/6\rfloor$ pairwise nonisomorphic maximizers.
+\end{theorem}
+\checked{WindowTheorem}{window_extremal}{48}
+{\footnotesize\noindent\src{WindowDesigns}{window_many_maximizers}{96}.}
+
+Theorems~\ref{th:main} and \ref{th:window} have different equality
+cases. In the lower window all six-edge cores have the same loss because
+no $r$-set can miss two of their edges. In the linear range $3k-2\le
+n\le12k$, large overlaps between the sets missing individual edges are
+essential. For still larger $n$ we compare with the number of covers of
+three disjoint $k$-sets. The deficit in that comparison detects the
+common parts of the core.
+
+\paragraph{Related work.}
+The first two covering thresholds lead to the Erd\H os--Ko--Rado and
+Hilton--Milner theorems \cite{EKR,HM}. For covering number three see
+Frankl and Wang \cite{FW} and Kupavskii \cite{K}. The construction and
+the sufficiently-large-$n$ theorem for covering number four are due to
+Frankl, Ota and Tokushige \cite[Example 1 and Theorem 1]{FOT}.
+Their assumption is $k\ge9$, $n>n_0(k)$. We trade a larger lower bound
+on $k$ for the full range of $n$ allowed by the construction.
+Our proof uses their reduction to covers and is influenced by the
+peeling argument in \cite{K}. We use the integer form of the diversity
+inequality in \cite[Theorem 2]{KZ}. For covering number five, Frankl and
+Wang \cite{FW5} determine the maximum for $k\ge69$, $n\ge5k^6$.
+Section~\ref{sec:higher} concerns the opposite regime $n=2k+1$.
+
+\section{Cores, covers and disjoint blocks}\label{sec:core}
+
+Write $\F(\bar x)=\{A\in\F:x\notin A\}$ and call it the \emph{core at
+$x$}. The diversity $\gamma(\F)$ is its minimum size over $x$. If $\F$
+is intersecting and $\tau(\F)\ge t+1$, every core $\G=\F(\bar x)$
+satisfies
+\begin{equation}\label{eq:reduce}
+ \tau(\G)\ge t,\qquad \F\subseteq\starc_x(\G),\qquad
+ |\F|\le |\G|+|\T(\G)|.
+\end{equation}
+Indeed, one can add $x$ to a cover of $\G$, and deleting $x$ from any
+edge through $x$ gives a cover of $\G$.
+
+Conversely, if $\G$ is intersecting, $\tau(\G)\ge t$, $|\G|\le k-1$,
+$t<k$ and $n\ge k+t$, then $\starc_x(\G)$ is intersecting with
+covering number at least $t+1$. A $t$-set through $x$ misses a core
+edge. Given a $t$-set avoiding $x$, take one point outside it from
+each core edge and extend the chosen points to an $r$-set avoiding
+both it and $x$. This gives a disjoint edge through $x$.
+In particular $\tau(\G_0)=3$ by the description preceding
+\eqref{eq:size}, and $\tau(\cstar)=4$ for $k\ge7$, with cover
+$\{x,x_1,y_1,z_1\}$. Here $\G_0$ is intersecting by the cyclic rule.
+\checked{Star}{core_reduction}{138}
+{\footnotesize\noindent\src{Star}{coverAtLeast_star}{72}, \src{Construction}{Config.family_properties}{183}.}
+
+A subfamily $\M\subseteq\G$ minimal subject to $\tau(\M)\ge3$ will be
+called critical. For each $A\in\M$ there is a pair disjoint from $A$
+meeting all other members. Indeed a smaller cover after deleting $A$
+could be extended by one point of $A$ to cover $\M$. Thus $\tau(\M)=3$.
+
+Let $\vnu vr(a_1,\ldots,a_j)$ count the $r$-sets meeting each of
+$j$ disjoint blocks of the indicated sizes on $v$ points. For a list
+$L$ of sizes, ordering the first block and specifying its first
+chosen point gives
+\begin{equation}\label{eq:first}
+ \vnu vr(a,L)=\sum_{i=1}^{a}\vnu{v-i}{r-1}(L),\qquad
+ \vnu vr(\varnothing)=\bin vr .
+\end{equation}
+Here the empty list means no constraints. Starting at $i=h+1$ instead
+gives $\vnu{v-h}r(a-h,L)$. Enlarging a block from $a$ to $a+h$
+therefore adds $\vnu{v-a}r(h,L)$. The count increases weakly with
+each width and with the ground size. For fixed $a+c$ it increases
+weakly as $a,c$ approach each other: moving a point from the larger
+block to the smaller gains at least as many sets as it loses, by
+the one-point increment formula applied after reducing the larger
+block by one.
+\checked{BoxIdentities}{box_inclusion_exclusion}{13}
+{\footnotesize\noindent\src{CountingScheme}{first_point_suffix}{17},
+\src{BoxBranching}{box_split}{18}, \src{BoxComparison}{box_balance}{117}.}
+
+\begin{lemma}[Transversal bound]\label{lem:U}
+Let $\HH$ be a family of sets of size at most $m$ on $v$ points, with
+no cover of size less than $t$. If $v\ge tm$, its number of $r$-covers
+is at most $\vnu vr(m,\ldots,m)$ with $t$ blocks.
+\end{lemma}
+\checked{TransversalBound}{lemmaU}{130}
+\begin{proof}
+Induct on $t$. For $t=0$ the bound is $\bin vr$. If $t>0$, an empty
+edge or $r=0$ gives no covers. Otherwise order an edge $A$ and split
+the covers by the first chosen point $a_i$. Delete the first $i$
+points from the ground, discard edges containing $a_i$ and restrict
+the others to the remaining ground. A cover of this residual family
+together with $a_i$ covers $\HH$, so the threshold is at least $t-1$.
+Apply induction on $v-i\ge(t-1)m$ points. Summing and extending the
+sum to $m$ gives \eqref{eq:first}. Disjoint $m$-sets attain the bound.
+\end{proof}
+
+\begin{lemma}[Diversity inequality]\label{lem:div}
+For $n>2k$ and $3\le u\le k$ integral, an intersecting $\F$ with
+$\gamma(\F)\ge\bin{n-u-1}{k-u}$ satisfies
+\[
+ |\F|\le S-\bin{n-u-1}r+\bin{n-u-1}{k-u}.
+\]
+\end{lemma}
+\checked{FullDiversity}{frankl_kupavskii_zakharov}{118}
+This is the integer case of \cite[Theorem 2]{KZ}. The formal proof
+includes the inequality itself. It bounds the lower shadow of the
+complementary core using Kruskal--Katona and an intersecting-shadow
+estimate. No result from the literature is added as an axiom.
+
+
+\section{Finding a small core}\label{sec:small}
+
+Throughout Sections~\ref{sec:small}--\ref{sec:finish}, assume $k\ge1000$,
+$n\ge3k-2$, $\F$ intersecting and $\tau(\F)\ge4$. Write $C=|\cstar|$.
+
+\begin{lemma}\label{lem:small}
+The following estimates hold.
+\begin{enumerate}
+\item For $n\le12k$, if $|\F|\ge C-7U/10000$, then
+\[
+ \gamma(\F)<\bin{n-k+13}{14}<10^{-6}U.
+\]
+\item For $n\ge12k$, if $|\F|\ge C-T/2$, then
+$\gamma(\F)\le\frac1{10}\bin b{k-4}$.
+\end{enumerate}
+\end{lemma}
+\checked{ExactMargins}{linear_near_core_700}{14}
+{\footnotesize\noindent\src{SharpLinearMargin}{core14_million}{58},
+\src{SmallCore}{near_small_core}{150}.}
+
+\begin{proof}
+A union bound on the three blocks gives $S-C<3\bin{n-k}r$.
+Also $C>(k-1)^3\bin{n-3k+2}{k-4}$ by taking one point in each
+block and the rest outside them. In Lemma~\ref{lem:div}, take $u=k-j$.
+If $\gamma(\F)\ge\bin{b+j}j$, we get
+\begin{equation}\label{eq:divcut}
+ C-|\F|\ge \bin{b+j}r-\bin{b+j}j-(S-C).
+\end{equation}
+
+\paragraph{Linear range.}
+Take $j=14$. Each of the thirteen steps from $\bin{n-k}r$ to
+$\bin{n-k+13}r$ multiplies the count by at least
+$(11k+13)/(10k+14)$. The thirteenth power exceeds $3.16$ for
+$k\ge1000$ (in fact it exceeds $3.4$).
+Furthermore $\bin{n-k+13}{14}\le(12k)^{14}<10^{-6}2^{k-4}\le10^{-6}U$.
+The middle comparison holds at $1000$ and persists since
+$(1+1/k)^{14}<2$. For the last one, use $b\ge2k-3$ and
+$\bin{2k-3}{k-2}\ge 2^{k-2}$ by choosing one point in each of $k-2$
+disjoint pairs. This proves part 1.
+
+\paragraph{From $12k$ to $k^2/2$.}
+Put $c=n/k$, $j=1+\lceil1.18(c-1)\rceil$ and $f(w)=\bin{w}{k-4}$.
+Here $j\le1.18c+1\le k-3$. The successive ratios give
+\[
+ \frac{\bin{b+j}r}{\bin{n-k}r}
+ \ge \exp\left(\frac{(j-1)(k-1)}{n-k+j-1}\right)
+ \ge \exp\left(\frac{1.18(k-1)}{k+1.18}\right)>3.2 .
+\]
+On the other hand $\bin{b+j}j\le(ek)^j$ since $n/j\le k$, and
+$f(b)\ge(c-1)^{k-4}$. The logarithm of their ratio is at most
+\[
+ (1.18c+1)(1+\log k)-(k-4)\log(c-1).
+\]
+This is convex in $c$. At $12$ and $k/2$ it is below $-1500$ for
+$k=1000$ and decreases thereafter. For the second endpoint its
+derivative is $0.18+0.59\log k-\log(k/2-1)+1/k+2/(k-2)$, negative
+and decreasing. Thus \eqref{eq:divcut} would give a loss greater than
+$0.19\bin{n-k}r$, whereas $T\le\bin{b-1}{k-3}\le0.01\bin{n-k}r$.
+The diversity is consequently less than $f(b)/10$.
+The formal proof uses a fixed integer cut $3\lfloor(k-4)/4\rfloor+1$
+and direct comparisons of binomial coefficients in this range.
+
+\paragraph{From $k^2/2$ to $2k^2$.}
+If $\gamma(\F)\ge\bin{n-6}{k-5}$, then
+\begin{equation}\label{eq:quad}
+ |\F|< C-0.0014S .
+\end{equation}
+Indeed, put $z=r^2/N\in[0.49,2]$. Lemma~\ref{lem:div} with $u=5$
+gives $|\F|/S\le 5r/N+(r/N)^4<0.005006z$. For the lower bound on
+$C/S$, factor the ratio obtained by taking one point per block:
+\[
+ \frac{r^3r(r-1)(r-2)}{N(N-1)(N-2)}
+ \prod_{i=0}^{r-4}\left(1-\frac{3r-3}{N-3-i}\right)
+ >0.99z^3e^{-3.1z}.
+\]
+The product bound follows from $\log(1-y)\ge-y/(1-y)$ and
+$4r/N\le8/k$. The minimum of $z^2e^{-3.1z}$ on this interval is
+at an endpoint and exceeds $0.0081$. This proves \eqref{eq:quad}.
+Now $T\le k\bin{n-4}{k-4}\le8S/k^2$, so the diversity is smaller than
+the assumed threshold. Dividing that threshold by $f(b)$ gives at most
+\[
+ \frac{k-4}{n-k-1}\exp\left(\frac{(k-4)(k-5)}{n-2k+4}\right)
+ <2e^2/k<1/10.
+\]
+\checked{QuadraticGap}{quadratic_diversity_fraction}{85}
+
+\paragraph{Beyond $2k^2$.}
+We show that either
+\begin{equation}\label{eq:peel}
+ \gamma(\F)\le1250000\bin{n-7}{k-7}
+ \quad\text{or}\quad |\F|<C-k\bin{n-4}{k-4}.
+\end{equation}
+We include the peeling argument. In a family of rank at most $j$,
+the number of inclusion-minimal covers of size $i$ is at most $j^i$.
+Starting from the empty set, choose an uncovered edge by a fixed rule
+and branch on a point of it. Every minimal cover is reached since
+no proper subset covers. Similarly, starting from a fixed $i$-set
+with $i<4$ and branching in $\F$ to size four bounds its number of
+extensions in $\F$ by $k^{4-i}\bin{n-4}{k-4}$.
+
+Starting with $\F$, shrink an edge whenever a proper subset still
+meets every edge. The family stays intersecting, every old member
+contains a current member, and the sum of sizes decreases. When this
+stops every member is a minimal cover. At rank $j$ discard the
+$j$-sets and repeat at rank $j-1$, down through $j=7$.
+The number of original edges no longer containing a surviving
+generator is at most
+\[
+ \sum_{j=7}^k j^j\bin{n-j}{k-j}
+ <1250000\bin{n-7}{k-7},
+\]
+since successive terms have ratio at most
+$e(k+1)^2/(4(n-k))<0.341$. A remaining singleton gives the first
+alternative. Otherwise there are at most $7^i$ generators at each
+size $2\le i\le6$. The extension bounds above, and the ratio
+$\bin{n-i-1}{k-i-1}/\bin{n-i}{k-i}\le1/(2k)$, give
+\[
+ \frac{|\F|}{\bin{n-4}{k-4}}\le
+ 49k^2+343k+7^4+\frac{7^5}{2k}+\frac{7^6}{4k^2}
+       +\frac{1250000}{8k^3}<50k^2 .
+\]
+Taking one point per block gives
+$C/\bin{n-4}{k-4}>(k-1)^3e^{-1.5}>50k^2+k$, since
+$(k-4)(3k-6)/(n-4k+7)<1.5$. This proves \eqref{eq:peel}.
+Its second alternative is excluded by the hypothesis. The first
+bound divided by $f(b)$ is at most
+$1250000\, e^{0.51}/(2k-2)^3$, by first changing the lower index
+from $k-7$ to $k-4$ and then decreasing the upper index to $b$.
+This completes the proof.
+\end{proof}
+\checked{SmallCore}{quadratic_diversity_gap}{167}
+{\footnotesize\noindent\src{Branching}{minimal_cover_count}{43},
+\src{Peeling}{shrink_to_minimal}{28}, \src{PeelingTail}{peel_to_rank}{53}.}
+
+
+\section{The linear range}\label{sec:linear}
+Suppose $3k-2\le n\le12k$. Count failures to cover:
+\[
+ \D(A)=\bin{V\dif A}r,\qquad
+ L(\HH)=\frac{|\bigcup_{A\in\HH}\D(A)|}{U},\qquad
+ d(A,B)=|A\dif B|.
+\]
+Set $\theta=r/b$, $q_j=\bin{b-j}r/U$ and $q=q_1=1-\theta$.
+Two avoidance families overlap in $q_{d(A,B)}U$ sets. Write
+\[
+ \psi=\frac{\bin{b-2}{r-2}}{U},\qquad
+ \iota=\frac{\bin{b-3}{r-3}}{U}.
+\]
+We have $0.999/11\le\theta<0.5003$, $q_j\le q^j$ by successive
+ratios, and $q_j-q_{j+1}=\bin{b-j-1}{r-1}/U$ decreases weakly in $j$.
+Also $\psi\ge(1-1/r)\theta^2>0.008$ and
+$\iota\ge(1-6/(r-2))\theta^3>0.000744$ by cancellation.
+Within each of the three reference pairs the distance is one, and
+between pairs it is $k-1$. Thus
+\begin{equation}\label{eq:referr}
+ B-10^{-38}<L(\G_0)\le B,\qquad B=3+3\theta,
+\end{equation}
+since the error is at most $12q^{k-1}$.
+\checked{ClusterAccuracy}{Config.reference_loss_error}{104}
+
+\begin{lemma}\label{lem:linear}
+For every critical intersecting $\M$ on $V$ not isomorphic to
+$\G_0$, $L(\M)\ge L(\G_0)+0.000740$.
+\end{lemma}
+\checked{SharpLinearMargin}{critical_gap_740}{251}
+\begin{proof}
+The private pair of $A$ extends to $\psi U$ sets missing $A$ and
+meeting every other member. These sets are disjoint for different $A$.
+Thus $L(\M)\ge|\M|\psi$. For $|\M|\ge400$ this exceeds $B+0.023$:
+$400(1-1/999)\theta^2-3-3\theta$ is increasing on our interval
+and exceeds $0.023$ at its lower end.
+
+For $|\M|\le399$, join two edges when their distance is at most $250$
+and call the components clusters. By the first two terms of
+inclusion--exclusion,
+\begin{equation}\label{eq:clusters}
+ L(\M)\ge\sum_{\K}L(\K)-\chi,\qquad
+ \chi=\bin{399}2q_{251}<0.000004.
+\end{equation}
+Indeed, $q\le0.9092$. The \emph{heart} of a cluster is its common
+intersection $H$. Starting from one edge, add a neighbour of some
+earlier edge at each step. If the running intersection loses $a$
+points, then $a\le250$. Sets avoiding the new edge and meeting
+these $a$ points meet every earlier edge. They contribute
+$1-q_a\ge a(1-q_{250})/250$ new units. Hence
+\[
+ L(\K)\ge1+(k-|H|)(1-q_{250})/250.
+\]
+An empty heart alone costs more than $4.99$. We can therefore assume
+that every heart is nonempty. There are at least three clusters.
+
+\paragraph{Small clusters.}
+A singleton costs one and a pair costs $2-q_d$ at distance $d$.
+A triple with a common $(k-1)$-set will be called a star.
+A triple having a member at distance one from both others is
+\emph{listed}. Its loss is $3-3q+q_2=1+\theta+\psi$ for a star and
+$1+2\theta$ otherwise. To see this, view the two neighbours as
+single replacements of points of the middle edge. Equal deleted
+points give a star. With distinct deleted points, the two outside
+points either coincide or are different, giving the distance
+patterns $(1,1,1)$ and $(1,1,2)$ respectively. The assertions follow
+by inclusion--exclusion, using $\psi=1-2q+q_2$.
+\checked{ListedTriples}{listed_triple_loss}{15}
+
+For an unlisted triple with ordered distances $a\le c\le d$ we have
+$c\ge2$ and the union has at most $k+a+c$ points. Its loss exceeds
+or equals
+\[
+ 3-2q + (2q-q_a-2q_c+q_{a+c})
+ \ \ge\ 3-2q+q_1-2q_2+q_3
+ = 1+2\theta+\frac{\bin{b-3}{r-2}}{U}.
+\]
+The expression in parentheses increases weakly in both arguments by
+the decreasing first differences above. Equality is attained by
+adding $uv,uw,xy$ to a common $(k-2)$-set, with five distinct outside
+points. The last fraction is at least $\iota$.
+
+A cluster with at least four members contains a nonstar triple.
+Otherwise four edges would share a $(k-1)$-set, so a private pair for
+one would have to contain three different points. A fourth member
+adds at least $\iota$: avoid it and require one point from each of
+the three preceding edges outside it. Thus a cluster of size at least
+four or an unlisted triple costs at least $1+2\theta+\iota$.
+Call either kind \emph{off-list}.
+\checked{ClusterTriples}{four_edge_loss}{118}
+{\footnotesize\noindent\src{TripleLoss}{three_edge_loss}{63},
+\src{TripleExample}{off_list_loss_attained}{17}.}
+
+\paragraph{Which clusters can coexist?}
+There cannot be just four singleton edges, since two points cover
+them by pairing. With three singleton clusters and a fourth cluster
+which is a pair at distance one, none of the singletons meets the
+pair's heart: such a point together with a point in the intersection
+of the other two singletons covers $\M$. Thus all three singleton
+edges contain both outside points of the pair, again yielding a
+two-cover.
+
+With three clusters their hearts are pairwise disjoint, and at most
+one cluster is a singleton. Suppose it is $\{C'\}$ and one of the
+others is a pair. The heart of the third cluster misses both members
+of the pair, since otherwise one point there and another in the
+intersection of $C'$ with the remaining member suffice. If the third
+cluster is also a pair, each point belongs to at most two of the
+five edges. Each edge must therefore meet the other four in disjoint
+sets, so the two pair distances are at least three. If the third
+cluster is a listed triple, its petals (the sets outside its heart)
+each meet $C'$ and both members of the pair. For a star one petal
+point and a heart point cover $\M$. Otherwise the two points of the
+middle petal cover it. Both conclusions are impossible.
+Finally two star triples alongside $\{C'\}$ are impossible: all
+their petal points lie in $C'$, hence outside both hearts. Intersection
+would force every petal of one star to equal every petal of the other.
+
+The remaining cases are in Table~\ref{tab:clusters}. A nonsingleton
+other than a distance-one pair costs at least $1+\theta+\psi$:
+for triples and larger clusters use the star bound. For pairs use
+\[
+ q-q_2=\frac{r(b-r)}{b(b-1)}\ge\frac{r(r-1)}{b(b-1)}=\psi
+\]
+throughout, since $b\ge2r-1$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Cluster configuration & Lower bound on $\sum L(\K)$ & Gap over $L(\G_0)$\\
+\midrule
+At least five & $5$ & $0.49$\\
+Four, at least two nonsingletons & $4+2\theta$ & $0.49$\\
+Four, three singletons & $4+\theta+\psi$ & $0.24$\\
+Three nonsingletons, not all unit pairs & $B+\psi$ & $0.008$\\
+Singleton and two pairs & $5-2q_3$ & $0.2$\\
+Singleton, pair, off-list & $B+\iota$ & $0.000740$\\
+Singleton and two clusters of size $\ge3$ & $B+\psi$ & $0.008$\\
+\bottomrule
+\end{tabular}
+\caption{A unit pair has distance one. The gap column includes the
+subtraction in \eqref{eq:clusters}.}\label{tab:clusters}
+\end{table}
+
+For the third row use $1-2\theta+\psi=q_2$, which exceeds $0.24+\chi$.
+For the fifth use $2-3\theta-2(1-\theta)^3$, concave with both endpoint
+values above $0.20+\chi$. The other rows follow by substitution.
+The only remaining case is three unit pairs. Their hearts are disjoint
+and the cyclic orientation argument of Lemma~\ref{lem:cycle} below
+identifies them with $\G_0$, contrary to hypothesis.
+\end{proof}
+\checked{ClusterClassification}{critical_cluster_shapes}{40}
+{\footnotesize\noindent\src{ClusterRows}{critical_cluster_rows}{40},
+\src{ThreeClusters}{unit_pairs_core}{108}.}
+
+\paragraph{Conclusion in the linear range.}
+Suppose $|\F|\ge C-0.0007U$. Choose a minimum core $\G$ and a
+critical $\M\subseteq\G$. By Lemma~\ref{lem:small}, $|\G|<10^{-6}U$.
+Since $|\F|\le S-L(\M)U+|\G|$ and $C=S-L(\G_0)U+6$, the preceding
+lemma forces $\M$ to be a copy of $\G_0$.
+An additional edge $A$ misses a three-cover of $\G_0$. Choose a point
+from each block outside $A$, or, if $A$ contains $X$, take both marked
+points of $Y$ and one point of $Z$ outside $A$, rotating labels if
+necessary. Extending that cover outside $A$ costs at least
+$\bin{b-3}{k-4}=\iota U$ transversals, again too many.
+Thus $\G=\M$ and \eqref{eq:reduce} puts $\F$ inside a copy.
+\checked{LinearTheorem}{linear_extremal}{77}
+
+
+\section{Three large common parts}\label{sec:long}
+
+Now let $n\ge12k$ and $|\F|\ge C-T/2$. Fix a minimum core $\G$
+and a critical $\M\subseteq\G$. Write
+\[
+ M(a,c,d)=\vnu Nr(a,c,d),\qquad M_0=M(r,r,r),\qquad
+ D=\vnu b{k-2}(k,k).
+\]
+We also set $f(w)=\bin w{k-4}$ and $C_j=f(b-j)$.
+Our measure of the deficit of a core is
+$J(\M)=M(k,k,k)-|\T(\M)|\ge0$ by Lemma~\ref{lem:U}.
+Enlarging the three reference blocks by one point in turn gives
+\[
+ J(\G_0)=\vnu b{k-2}(r,r)+\vnu b{k-2}(k,r)+D-3T.
+\]
+By \eqref{eq:reduce} and Lemma~\ref{lem:small},
+\begin{equation}\label{eq:budget}
+ J(\M)\le J(\G_0)+|\G|-6+T/2
+ <\B':=J(\G_0)+f(b)/10+T/2<3D .
+\end{equation}
+For the last step use $T>6.2C_1$ and $f(b)<1.1C_1$,
+proved in Section~\ref{sec:numbers}.
+\checked{ManuscriptNumbers}{budget_eight_two}{38}
+
+\subsection{Where the deficit comes from}
+
+Order an edge $A=(a_1,\ldots,a_k)$. In row $j$ the first point
+chosen from $A$ is $a_j$. Select an edge missing $a_j$ and let $B_j$
+be what remains after deleting $a_1,\ldots,a_j$. Order $B_j$. If its
+first chosen point has index $i$, we are in cell $(j,i)$. Select an
+edge avoiding the two chosen points and let $R_{ji}$ be what remains
+after deleting the two prefixes. The required edges exist since
+$\tau(\M)\ge3$. Put $h_j=|B_j|$, $u_{ji}=|R_{ji}|$,
+$g_{ji}(a)=\vnu{N-j-i}{k-3}(a)$. Let $e_{ji}$ count sets in the
+cell meeting $R_{ji}$ but failing to cover $\M$. Then
+\begin{equation}\label{eq:loss}
+ J(\M)=
+ \sum_j\sum_{h_j<i\le k}g_{ji}(k)
+ +\sum_j\sum_{i\le h_j}\bigl(g_{ji}(k)-g_{ji}(u_{ji})\bigr)
+ +\sum_j\sum_{i\le h_j}e_{ji}.
+\end{equation}
+Indeed, two applications of \eqref{eq:first} give the full square
+of cells for $M(k,k,k)$. Each surviving cell contains precisely
+$g_{ji}(u_{ji})-e_{ji}$ covers, obtained by adding back its two
+prescribed points. This proves \eqref{eq:loss} with nonnegative terms.
+\checked{ThreeLosses}{three_losses}{63}
+
+Two consequences will be useful. First, row $j$ alone contributes
+at least $\vnu{N-j-h_j}{k-2}(k-h_j,k)$, decreasing weakly with $h_j$.
+Second, take distinct $u_1,\ldots,u_l\in A\dif(B\cup E)$ for two other
+edges $B,E$. In row $j\le l$ choose an edge $F_j$ missing $u_j$.
+We may charge to the last sum in \eqref{eq:loss} all $r$-sets
+containing $u_j$, avoiding $F_j$ and $u_1,\ldots,u_{j-1}$, and meeting
+both $B\dif(E\cup F_j)$ and $E\dif F_j$. To see this, order $A$ with
+these $u_j$ first, use $B$ as the second edge with $B\dif(E\cup F_j)$
+first, and use $E$ as the third edge in the corresponding cells.
+\checked{CountingScheme}{missed_edge_rows}{54}
+
+\begin{lemma}\label{lem:parts}
+Suppose $k\ge20$, $N\ge3k$, $\tau(\M)\ge3$, and $J(\M)$ is strictly
+smaller than each of
+\begin{align*}
+ P_1&=\vnu br(k-5,5,k),\\
+ P_2&=\sum_{i=1}^{k-4}\vnu{b-4}{k-2}(i,k),&
+ Q&=\sum_{i=1}^8\vnu{b-i}{k-2}(k-8,k-8).
+\end{align*}
+Then $\M$ splits into three nonempty classes with disjoint common
+intersections of size at least $k-15$. Edges in different classes
+meet in at most four points.
+\end{lemma}
+\checked{LongStructure}{structural_partition}{180}
+\begin{proof}
+For two edges meeting in $a$ points, put those points first in the
+first edge. In all later rows use the other edge, giving $h_j=k-a$.
+Summing the first loss by \eqref{eq:first} gives at least
+$\vnu br(k-a,a,k)$. If $5\le a\le k-5$, balancing gives at least
+$P_1$. Thus intersections are at most four or at least $k-4$.
+The latter relation is transitive, since $k-8>4$, and defines the classes.
+
+If a class has empty intersection, start from any $A$ in it and in
+row $j$ use a member of the class missing $a_j$. It misses at most
+three earlier points, so $h_j\le k-j+4$ for $j\ge5$. The first loss
+is at least $P_2$. Hence all classes have a common point, and at
+least three classes are needed.
+
+Take $A,B,E$ from distinct classes. If eight points as in the
+second consequence above have witnesses $F_j$ outside the classes
+of $B,E$, the two prescribed disjoint blocks have sizes at least
+$k-8,k-4$ and the remaining ground has at least $b-j$ points.
+The loss is at least $Q$. A fourth class would provide a single
+witness for eight points, since $k-12\ge8$. Thus there are three
+classes. Their hearts are disjoint by the two-cover obstruction.
+If $A$ has at least sixteen points outside its heart, eight remain
+outside $B\cup E$. Each has a witness in the class of $A$, again
+impossible.
+\end{proof}
+
+\section{Comparing the three classes}\label{sec:compare}
+Let $X,Y,Z$ now denote the three hearts. For a class with heart $X$
+write its edges as $X\cup P$, where $P$ is a \emph{petal}.
+The defect $c=k-|X|$ is the petal size. A cover missing $X$
+must meet all its petals. If $c>0$, they have empty intersection
+and need at least two points to cover. For $1\le c\le15$ put
+\[
+ \eta(c)=\min\left\{\vnu{b+c}r(c,c),\ c^2k f(b+c-3)\right\},
+ \qquad
+ \Gamma(c)=\vnu{b+c}r(c-1,k-15,k-15).
+\]
+Set $\eta(0)=0$. For $c=1$ the first expression in the minimum
+equals $\bin{b-1}{k-3}$. The number of covers missing the heart is
+at most $\eta(c)$. The first bound is Lemma~\ref{lem:U}. For the
+second, choose a point in one petal, then in a petal avoiding it,
+then in an edge of $\M$ missing both points. This gives at most
+$c^2k$ triples. Also, growing a part of size $k-c$ to size $r$
+while the others have size at least $k-15$ increases $M$ by at
+least $\Gamma(c)$, by the increment formula.
+\checked{PartTails}{general_part_tail_bound}{93}
+{\footnotesize\noindent\src{DefectCertificate}{grow_part}{20}.}
+
+\begin{lemma}[Cyclic orientation]\label{lem:cycle}
+If a critical intersecting core is partitioned into three classes
+with disjoint hearts of size $k-1$, it is isomorphic to $\G_0$.
+\end{lemma}
+\checked{Petals}{classify_singleton_petals}{149}
+\begin{proof}
+Let $A,B,E$ be the sets of petal points of $X,Y,Z$. Each contains
+at least two points. For the first two classes either $A\subseteq Y$,
+or $B\subseteq X$, or $A\dif Y=B\dif X=\{w\}$, since any points
+on the two sides of the latter equality must coincide.
+If $A\subseteq Y$, then $A$ misses $Z$, so $E\subseteq X$ and
+likewise $B\subseteq Z$. Two points per class give $\G_0$ and
+criticality gives equality. Any containment is handled by relabelling.
+If all pairs give the singleton alternative, then
+$A\subseteq(Y\cup\{w\})\cap(Z\cup\{u\})$ for some $u$.
+Thus $A=\{w,u\}$ with $w\in Z,u\in Y$. Similarly $B=\{w,v\}$ with
+$v\in X$. But $\{w,v\}$ covers the core.
+\end{proof}
+
+\begin{lemma}[The exceptional defects]\label{lem:exception}
+For defects $(0,1,2)$ the difference $|\T(\G_0)|-|\T(\M)|$ is at least
+\[
+ \min\{T-2C_1,\ 2T-3C_1-C_k,\ 3T-7C_1-C_k\}.
+\]
+\end{lemma}
+\checked{ExceptionalCount}{OrderedParts.exceptional_cases}{170}
+\begin{proof}
+Here $X$ is an edge and the second class is $Y\cup\{a\}$ for
+$a\in A\subset X$, $|A|\ge2$. The petals of $Z$ form a graph $H$.
+Each edge joins $X$ to $Y$ or contains $A$ and hence equals it.
+There is no common vertex, no covering pair with one point on each
+side, and $A$ cannot be a covering pair if $|A|=2$, since such a
+pair would cover $\M$.
+
+Put $D_0=\vnu b{k-3}(k-1)=T+C_1-C_k$. Two one-point increments and
+Pascal's identity give $M_0-M(k,k-1,k-2)=D_0$.
+Covers missing $Y$ contain two fixed points of $A$. Those meeting $Z$
+number at most $T-C_k$. Those also missing $Z$ number at most $C_k$:
+an edge of $\M$ avoids the fixed pair, necessarily from the third
+class if $|A|=2$. In that case its mixed petal forces one further
+point in $X$. If $|A|>2$ a third point is already forced.
+Let $R$ count covers missing $Z$ and meeting $Y$. We have
+\[
+ |\T(\G_0)|-|\T(\M)|\ge D_0+2T-R.
+\]
+In $R$ the available ground has $b+2$ points. A prescribed triple
+contributes at most $C_1$. A covering pair of $H$ is wholly in one
+side. An $X$-pair contributes at most $D_0$, a $Y$-pair at most
+$D_0+C_k$, since we must meet the opposite side.
+
+If there is no covering pair, branching on three successive
+uncovered edges gives $R\le8C_1$. With a unique covering pair
+$\{a,b'\}$, a cover missing $a$ contains all neighbours of $a$
+other than $b'$, and similarly with the roles reversed. According
+as it omits just one endpoint or both, the forced set (including
+the other endpoint when present) itself covers $H$, or the case
+is impossible. By uniqueness each such set has size at least three,
+so $R\le D_0+C_k+3C_1$.
+
+Two covering pairs on opposite sides force all four mixed edges
+between them, since a missing edge gives a mixed cover. Every cover
+then contains one of the pairs, and $R\le2D_0+C_k$.
+Two distinct covering pairs on the same side share a point $p$
+through which all mixed edges pass. An edge avoiding $p$ must be
+the exceptional edge $A=\{a_1,a_2\}\subset X$, and the pairs are
+$\{p,a_i\}$. There are at least two mixed neighbours of $p$ or a
+mixed cover exists. Covers through $p$ contribute at most
+$2D_0-(C_1-C_k)$ by subtracting the overlap. Those avoiding $p$
+contain its mixed neighbours and one $a_i$, contributing at most
+$2C_1$. In both two-pair cases $R\le D_0+T+2C_1$.
+Substitution proves the assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:compare}
+For $n\ge12k$, a critical intersecting core with the three parts
+above is a copy of $\G_0$ or loses at least $T-2C_1$ covers relative
+to $\G_0$.
+\end{proposition}
+\checked{DefectCertificate}{six_seven}{122}
+\begin{proof}
+We use the numerical estimates of Section~\ref{sec:numbers}:
+\begin{equation}\label{eq:prices}
+\begin{aligned}
+ \Gamma(2)-\eta(2)&\ge D/2,&
+ \Gamma(c)-\eta(c)&\ge5D/4 &&(3\le c\le15),\\
+ \eta(1)-T&\le D/4,& T&\ge3C_1 .
+\end{aligned}
+\end{equation}
+There is at most one zero defect by intersection. Defects $(0,1,1)$
+are impossible: the petal points of both other classes would have
+to lie in the full block and all cross pairs of petal points would
+have to coincide. Lemmas~\ref{lem:cycle} and \ref{lem:exception}
+settle $(1,1,1)$ and $(0,1,2)$, using $C_k\le C_1$.
+
+Write $\phi(c)=\Gamma(c)+T-\eta(c)$ for $c\ge1$.
+If all defects are positive, growing all parts to size $r$ and
+charging all covers missing a part gives a difference at least
+$\sum\phi(c)$. One defect is at least two, so this is at least
+$T+D/2-2D/4=T$. With defects $(0,a,c)$, $1\le a\le c$, grow the two
+smaller parts and shorten the full block, losing at most $D$ in the
+last step. The difference is at least $T-D+\phi(a)+\phi(c)$.
+For $a=1,c\ge3$ this is at least $2T$, and for $a\ge2$ at least $3T$.
+\end{proof}
+
+
+\section{Uniform numerical estimates}\label{sec:numbers}
+
+We give details to make clear that the threshold $1000$ in the
+unbounded range requires no search over ranks. Put $t=k-4$,
+$\sigma=t/b$, $\rho=1-\sigma>10/11$ and
+$G(a)=1+\rho+\cdots+\rho^{a-1}$, with $G(\infty)=1/\sigma$.
+Extend $f(w)$ by zero for $w<t$.
+
+\begin{lemma}[Box estimate]\label{lem:box}
+Let $W$ be integral, $e=j-(W-b)$, and
+$P=\rho^e\prod_{i=1}^jG(a_i)$. For positive integer coordinates
+$1\le u_i\le a_i$ put
+\[
+ Z=\sum_{u_1,\ldots,u_j} f(W-u_1-\dots-u_j).
+\]
+Then $Z\le P f(b)$ even for infinite widths. If $j\le3$,
+$\sum a_i\le2k$ and $-12\le e\le10$, then
+$Z\ge(1-13/k)P f(b)$.
+\end{lemma}
+\checked{GeometricBox}{geometric_box_lower}{176}
+{\footnotesize\noindent\src{GeometricBox}{geometric_box_upper}{104}.}
+\begin{proof}
+The consecutive ratio $f(w-1)/f(w)=1-t/w$ gives
+$f(b-h)\le\rho^h f(b)$ in both directions. Summing proves the
+upper bound. For $|h|\le2k+10$,
+\[
+ f(b-h)\ge\rho^h f(b)(1-\kappa h(h-1)),\qquad
+ \kappa=\frac{t}{2(b-2k-10)(b-t)}.
+\]
+For $h\ge0$ divide each successive ratio at $b-i$ by $\rho$ to
+obtain $1-ti/((b-i)(b-t))$, $0\le i<h$. For $h=-m$ the reverse
+ratios times $\rho$ equal $1-ti/(b(b+i-t))$, $1\le i\le m$.
+In both cases bound the product below by one minus the sum of
+the subtracted terms.
+
+For nonempty boxes, under the normalized geometric weights the $u_i-1$ are independent
+truncated geometric variables. Their first two moments are at most
+$1/\sigma,2/\sigma^2$, respectively, by comparison with the untruncated
+law of mass $\sigma\rho^a$ at $a\ge0$. With $h=e+\sum_i(u_i-1)$ we get
+\[
+ \mathbb E[h(h-1)]\le12/\sigma^2+57/\sigma+156.
+\]
+Consequently $k\kappa\mathbb E[h(h-1)]$ is bounded above by
+\[
+ \frac{k}{t}\frac{12+57\sigma+156\sigma^2}
+ {2(1-(2k+10)\sigma/t)(1-\sigma)}<13,
+\]
+by substituting $1000/996$, $2010/996$ and $1/11$ for $k/t$,
+$(2k+10)/t$ and $\sigma$. Empty boxes are immediate.
+\end{proof}
+
+By \eqref{eq:first}, $Z=\vnu W{t+j}(a_1,\ldots,a_j)$ for disjoint
+blocks. An additional infinite coordinate sums one binomial layer
+up by Pascal's identity. We use
+\[
+ G(a)\ge(a/d)G(d)\quad(1\le a\le d),\qquad
+ G(a)\ge a\rho^{(a-1)/2},\qquad
+ G(a)\ge(1-e^{-a\sigma})/\sigma .
+\]
+These follow by averaging a decreasing sequence, the arithmetic and
+geometric means inequality, and $\rho\le e^{-\sigma}$.
+In particular $G(k-1)>6.95$ by considering its first eleven terms.
+Thus Lemma~\ref{lem:box} gives
+$T\ge0.987\rho^2G(k-1)f(b)>6.2C_1$,
+$f(b)<1.1C_1$ and $D\le\rho^2G(k)^2f(b)$.
+These justify \eqref{eq:budget}.
+
+\paragraph{The three structural tests.}
+Divide $P_1,P_2,Q$ by $3\rho^2G(k)^2f(b)$. Lower bounds for the
+three ratios are, respectively,
+\[
+ \frac{0.987\cdot0.995\cdot5\rho^3}{3}>1.22,\quad
+ \frac{(k/2-4)0.987\rho^4}{6}>55,\quad
+ \frac{0.987\cdot0.992^2\sum_{i=1}^8\rho^i}{3}>1.68 .
+\]
+For the middle bound retain $i\ge k/2$, and for the last use
+$\sum_{i=1}^8\rho^i\ge8\rho^{9/2}>5.2$. This proves all hypotheses
+of Lemma~\ref{lem:parts}.
+\checked{StructuralRatios}{structural_test_ratios}{70}
+
+\paragraph{Defects of size at least two.}
+Let $\lambda=k\sigma$, $K=k-15$, $\beta_2=1/2$ and $\beta_c=5/4$
+for $3\le c\le15$. Dividing the required inequality in
+\eqref{eq:prices} by $\rho^{3-c} f(b)$, it suffices to show
+\begin{equation}\label{eq:norm}
+ 0.987 G(c-1)G(K)^2-\min\{G(c)^2/\sigma,c^2k\}
+ \ge \beta_c\rho^{c-1}G(k)^2 .
+\end{equation}
+Indeed, the first term bounds the normalized gain below and the
+minimum bounds the normalized tail above, by Lemma~\ref{lem:box}.
+
+For $\lambda\ge6$ use the first term of the minimum. We have
+$(\sigma G(K))^2\ge(1-e^{-5.9})^2>0.9945$. Multiply by $\sigma^3$,
+set $z=\rho^{c-1}$ and use $\sigma G(k)\le1$. It suffices that
+\[
+ z(2\rho-1-\beta_c\sigma-\rho^2z)\ge0.0185(1-z).
+\]
+For $c=2$ the factor in parentheses is
+$\sigma/2-3\sigma^2+\sigma^3\ge0.227\sigma$.
+Otherwise concavity in $z$ reduces the check to $\rho^2,\rho^{14}$.
+At $\rho^2$ the factor is at least $0.203\sigma$ by expansion.
+At $\rho^{14}$ it is at least $1-3.25\sigma-e^{-16\sigma}\ge5.1\sigma$
+by concavity on $[0,1/11]$. Use $\rho^{14}>0.263$ and
+$1-\rho^a\le a\sigma$.
+
+For $\lambda<6$ use the second term. Since $\sigma<0.006$,
+$G(c-1)\ge0.961(c-1)$, $G(K)^2\ge0.97G(k)^2$ and
+$G(k)\ge k(1-e^{-6})/6>0.166k$.
+It suffices that $0.0275k(0.92(c-1)-\beta_c)\ge c^2$.
+This holds for $c=2$ and at both endpoints $3,15$, hence throughout
+by concavity of the difference.
+\checked{AnalyticDefects}{normalized_defect_margins}{99}
+{\footnotesize\noindent\src{DefectNumbers}{defect_price}{187}.}
+
+\paragraph{Defect one.}
+Since $G(k)\ge0.632\min(k,1/\sigma)$, the box estimate gives
+the lower bound $D>0.32\min(k,1/\sigma)^2 f(b)$.
+If $\lambda\ge1$ then
+$\eta(1)-T\le\bin{b-k}{k-3}\le e^{-\lambda}f(b)/\sigma$.
+The ratio to $D$ is less than $0.11$. If $\lambda<1$, use
+$\eta(1)\le k f(b)$ to get a ratio below $0.004$. This proves
+\eqref{eq:prices}. The inequalities for actual counts also have
+direct binomial proofs in the formalization.
+\checked{UnitMargins}{unit_defect_margins}{38}
+
+\section{Stability and uniqueness}\label{sec:finish}
+
+\begin{lemma}\label{lem:extra}
+If an intersecting core contains $\G_0$ and at least one further
+edge, it loses at least $D_2$ covers relative to $\G_0$.
+Here $k\ge7$ and $n\ge3k-2$ suffice.
+\end{lemma}
+\checked{SharpExtraEdge}{Config.sharp_extra_edge_loss}{158}
+\begin{proof}
+Let $A$ be the additional edge. If it contains $X$, its remaining
+point lies in $Y\dif\{y_1,y_2\}$ by intersection with both extensions
+of $Y$. Exactly $D_2$ covers of $\G_0$ miss $A$, since they contain
+$y_1,y_2$ and meet $Z$. Likewise for the other blocks.
+Otherwise the three block sizes outside $A$ are positive, at most
+$r$, and sum to at least $2k-3$. The count of $r$-sets outside $A$
+meeting all three is at least $\vnu br(1,k-3,k-1)$: first reduce
+the sum to $2k-3$ and then move points from a smaller to a larger
+block until a bound is reached, using the balancing inequality.
+The singleton is forced, and retaining the first summand for the
+second block gives at least $\vnu{b-2}{k-3}(k-1)=D_2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{th:main} and \ref{th:stable}]
+The linear range was settled in Section~\ref{sec:linear}. For
+$n\ge12k$ suppose $|\F|\ge C-T/2$. By \eqref{eq:budget} and the three
+structural tests, Lemma~\ref{lem:parts} applies. If $\M$ is not a
+copy of $\G_0$, Proposition~\ref{prop:compare} gives
+\[
+ C-|\F|\ge T-2C_1+6-|\G|>T/2,
+\]
+since $|\G|\le f(b)/10<0.11C_1$ and $T>6.2C_1$.
+If $\M$ is a copy but $\G$ has another edge,
+Lemma~\ref{lem:extra} gives the same contradiction, since
+$T-D_2=\vnu{b-2}{k-4}(r)\le C_1$.
+Thus $\F$ lies in a copy. Equality in size forces the whole copy.
+Finally $2T\le U$, since
+$T/U\le\bin{b-1}{k-3}/U=(k-1)(k-2)/(b(b-k+2))<1/2$
+for $b\ge2k-3$.
+
+For the example take a third point $y_3$ of $Y$, add $X\cup\{y_3\}$
+to the core and complete. Exactly $D_2$ old edges disappear and one
+is added. This family is admissible by Section~\ref{sec:core}.
+Seven edges avoid $x$, and more than six avoid every other point
+$w$: fix one point of each block different from $w$ and extend this
+triple in $\bin{n-5}{k-4}$ ways, avoiding $x,w$, before adding $x$.
+No copy can contain the family. This also proves the claimed upper
+bound on the loss, since $D_2\le T$.
+\end{proof}
+\checked{SecondMaximum}{second_maximum_bounds}{19}
+{\footnotesize\noindent\src{Paper}{linear_second_maximum}{46}.}
+
+The scale of $T$ for large grounds can be read from
+\[
+ 0\le (k-1)\bin n{k-4}-T
+ \le \frac{(2k+1)(k-4)}{n}(k-1)\bin n{k-4}.
+\]
+Indeed \eqref{eq:first} expresses $T$ as $k-1$ terms between
+$f(n-2k-1)$ and $f(n)$. A union bound on the deleted points gives the
+estimate for $n\ge3k$.
+\checked{TailApproximation}{reference_tail_approximation}{15}
+
+
+\section{Just above twice the rank}\label{sec:window}
+
+For orientation, when $k\ge4$ and $n\le k+2$ there is no admissible
+family: we can choose at most three points leaving fewer than $k$ outside.
+For $k+3\le n<2k$ the full level is admissible. At $n=2k$ at most
+one member of each complementary pair can be taken. Equality is
+attained by all sets containing at least four points of a fixed
+seven-set: each triple misses some such set.
+\checked{SmallGround}{half_ground_maximum}{49}
+
+Now let $n=2k+1+s$, so $b=k+s$. For a core $\G$ of $m$ edges put
+\[
+ L_*=\left|\bigcup_{A\in\G}\D(A)\right|,\qquad
+ \defi(\G)=L_*-m,\qquad U_1=\bin{b-1}r.
+\]
+Then $|\F|\le S-\defi(\G)$, with equality precisely for a full
+completion at the chosen point. Throughout this section the core is
+intersecting with $\tau(\G)\ge3$.
+
+\begin{lemma}\label{lem:pairs}
+Each point misses at least three edges. In particular $3N\le m(N-k)$.
+If $p_\delta$ counts unordered pairs at distance at most
+$\delta\le k-2$, then
+\[
+ 2p_\delta(k-1-\delta)\le m((m-1)(k-1)-3k),
+ \qquad L_*\ge mU-p_{s+1}U_1 .
+\]
+\end{lemma}
+\checked{WindowPairs}{close_pair_bound}{29}
+{\footnotesize\noindent\src{HalfGround}{support_three_cover}{32},
+\src{WindowPairs}{window_miss_bound}{94}.}
+\begin{proof}
+If a point missed at most two edges, one more point would suffice to cover them.
+Count missed incidences first on all points, then on each edge $B$:
+$\sum_A d(A,B)\ge3k$. Bound the summands for $A\ne B$ by
+$\delta$ for close pairs and $k-1$ otherwise, and sum over $B$.
+For the last inequality use Bonferroni. At distance $d$ the overlap is
+$\bin{b-d}r$, zero for $d>s+1$ and at most $U_1$ otherwise.
+\end{proof}
+
+\begin{lemma}\label{lem:six}
+For six edges on at most $2k+s$ points, any pair at distance $d$
+satisfies $3d+4s\ge k$. Consequently $L_*=6U$ when $N=2k+s$
+and $k\ge7s+4$.
+\end{lemma}
+\checked{SixDistance}{six_edge_distance}{97}
+\begin{proof}
+Label the pair $1,2$ and let $R=\{3,4,5,6\}$. The type of a point
+is the set of indices containing it. Types have size at most three
+and complementary triples cannot both occur. Let $a_0,a_i,b_i$
+count points of types $12,12i,R\dif\{i\}$, respectively. Put
+$B=\sum b_i$, and let $I$ count types contained in $R$ of size at
+most two, with multiplicity. There are $2d$ points on just one of
+the chosen edges. Hence
+\[
+ a_0+\sum a_i=k-d,\qquad B+I\le k+s-d,\qquad
+ 4k\le k-d-a_0+3B+2I+4d .
+\]
+It follows that $B\ge k-d-2s+a_0$ and $I+a_0\le3s$.
+For $i$ with $a_i>0$, $b_i=0$, so edge $i$ contains all $B$
+points and $a_i\le d+2s-a_0$. With one or two such indices, summing
+gives the result. With none, $k-d=a_0\le3s$. With three, the fourth
+edge in $R$ has size at most $I+2d$. With four, $B=0$.
+This proves the distance bound in every case. Now $k\ge7s+4$
+forces $d>s+1$, giving pairwise disjoint avoidance families.
+\end{proof}
+
+\begin{theorem}[Window stability]\label{th:windowstab}
+Under the hypotheses of Theorem~\ref{th:window}, every admissible
+family contained in no six-edge completion has size at most
+$S-6U+6-\Delta_s$, where
+\[
+ \Delta_s=\begin{cases}
+ k-23/2,&s=0,\\
+ \min\{U/(s+2),\,U-11U_1\}-6s-7,&s\ge1 .
+ \end{cases}
+\]
+The loss $\Delta_s$ is positive. At $s=0$ there is such a family of size
+$S-6U+6-(k-2)$.
+\end{theorem}
+\checked{ExactMargins}{window_stability_exact}{48}
+{\footnotesize\noindent\src{WindowExample}{window_seven_example}{13}.}
+
+\begin{proof}[Proof of Theorems~\ref{th:window} and \ref{th:windowstab}]
+Choose the core at a maximum-degree point. Lemma~\ref{lem:pairs}
+gives $m\ge6$, since $N<5k/2$. For $m=6$, Lemma~\ref{lem:six}
+and the completion criterion in Section~\ref{sec:core} give precisely
+the claimed optimum upon completion. We bound the gap for $m\ge7$.
+
+For $s=0$, $U=k$ and $U_1=1$. At $m\ge k+1$,
+Lemma~\ref{lem:div} with $u=k-1$ gives deficit at least
+$(k+1)(k-2)/2$, exceeding $6(k-1)+k-23/2$ for $k\ge13$.
+For $7\le m\le k$ the deficit is at least
+\[
+ m(k-1)-\frac{m((m-1)(k-1)-3k)}{2(k-2)}
+\]
+by Lemma~\ref{lem:pairs}. This is concave, with the smaller endpoint
+value at seven, equal to $6(k-1)+k-23/2$.
+
+Let $s\ge1$, $A=U/(s+2)$ and $D'=U-11U_1$.
+Since $U=\bin b{s+1}\ge\bin b2$ and $b\ge11s+13$, we have
+$A>6s+7$ and $D'=U(k-10s-11)/b\ge b-1>6s+7$.
+\begin{itemize}
+\item For $m\ge b+1$, Lemma~\ref{lem:div} with $u=k-1$ gives
+deficit at least $(b+1)(A-1)$. As $b+1\ge6s+13$, the gap over
+$6U-6$ is at least $A-6s-7$.
+\item For $12\le m\le b$, apply Bonferroni to any twelve members.
+Then $L_*\ge12U-66U_1=6U+6D'$, and the gap is at least
+$6D'-b+6>D'$.
+\item For $m=7$ Lemma~\ref{lem:pairs} gives
+$p_{s+1}\le21(k-2)/(2(k-s-2))<12$. The gap is at least $D'-1$.
+\item For $8\le m\le11$, the same lemma gives
+$p_{s+1}U_1\le5m(m-4)U/99$, using
+$99k(s+1)\le10(k-s-2)(k+s)$ by expansion at $k=10s+13$.
+The gap is at least $38U/99-5>A-6s-7$.
+\end{itemize}
+Thus equality requires $m=6$ and the whole completion. A family with
+$m=6$ is contained in that completion even without equality.
+\checked{WindowGap}{window_core_cases}{153}
+
+\paragraph{Inequivalent examples.}
+Use the following two lists of triples as point types:
+\[
+ 124,\ 135,\ 146,\ 236,\ 256,\ 345
+ \qquad\text{and}\qquad
+ 123,\ 156,\ 245,\ 346 .
+\]
+Give each of the first six types multiplicity $h\ge1$ and each of the
+others multiplicity $a\ge0$, with $3h+2a=k$. There are $2k$ points.
+The first six types separate all indices and include every pair.
+No two types are complementary, and $124,135,236$ cover all indices.
+Thus the six edges are distinct, intersecting and have covering number
+three. The pairs $14,26,35$ intersect in $2h$ points, the others in
+$a+h$. Hence different $h$ give different intersection multisets.
+There are at least $\lfloor k/6\rfloor$ choices of $h$ of the parity
+of $k$ in $[1,k/3]$.
+
+The centre of each completion is its unique maximum-degree point.
+Indeed the degree there is $S-6U$ and any other degree is at most
+$\bin{N-1}{r-1}+3$. Their difference is positive because
+$\bin{N-1}r/U\ge((N-1)/b)^r>(3/2)^r$. Isomorphisms therefore recover
+the cores.
+\checked{WindowDesigns}{window_design}{32}
+
+\paragraph{The seven-edge example.}
+Take $s=0$ and $h=2-(k\bmod 2)$ in this construction.
+Replace one point of an edge by a point outside it in $V$, keeping
+both the old edge and the modified edge. Pair intersections in the
+original are at least two, so intersection persists. The modified
+edge has distance one from its original and distance at least two
+from the others by Lemma~\ref{lem:six}. This adds $k-1$ new avoided
+sets and one core edge. The completion is admissible and has gap
+$k-2$. Every point other than the centre is avoided by at least
+$\bin{2k-1}{k-1}-7k>6$ edges through the centre. Seven avoid the
+centre, so containment in a six-edge completion is impossible.
+\end{proof}
+
+\begin{proposition}\label{prop:failure}
+If $u=k-4s\ge3$ and $u\ne4$, the distance
+$d=\lceil u/3\rceil$ in Lemma~\ref{lem:six} is attainable.
+For every $k\ge13$ and $n\ge2k+1+\lceil(k-3)/7\rceil$,
+$c(n,k,4)>S-6U+6$.
+\end{proposition}
+\checked{WindowConstruction}{sharp_six_construction}{37}
+{\footnotesize\noindent\src{WindowFamilies}{window_failure}{77}.}
+\begin{proof}
+Set $v=3d-u$. Use the following types and multiplicities:
+\[
+\begin{array}{c|cccccccc}
+ &123&124&345&346&156&256&236&56\\ \hline
+ &d+2s-v&d+2s&d+s&d+s-v&d&d-v&v&3s
+\end{array}
+\]
+Here $d>v$, so the first six columns have positive weight.
+They separate indices and contain all pairs. There are no complementary
+triples, and $124,345,156$ cover the six indices. Each row has weight
+$k$, the total weight is $2k+s$, and edges one and two have distance
+$d$. Take $s_0=\lceil(k-3)/7\rceil$. For $k\ge13$ the hypotheses
+hold at $s_0$ and $d\le s_0+1$. The first two avoidance families
+overlap there and on every larger ground, so completion gives the
+strict inequality.
+\end{proof}
+
+
+\section{Higher covering numbers on \texorpdfstring{$2k+1$}{2k+1} points}\label{sec:higher}
+
+At $n=2k+1$ the first three nontrivial deficits from the star are
+\[
+ S-c(n,k,2)=k-1,\qquad S-c(n,k,3)=3k-4,\qquad
+ S-c(n,k,4)=6(k-1)
+\]
+for $k\ge3,7,13$, respectively. For the first, use a single core edge
+and Lemma~\ref{lem:div} with $u=k$. For the second, take a $k$-set
+$A$ and a disjoint $(k-1)$-set $B$. Use $A$ and the two extensions of
+$B$ by distinct points of $A$ as core edges. This three-edge
+core has no common point and exactly one pair at distance one. For the
+upper bound choose a minimum core. It needs at least three members.
+In a triple with no common point at most one pair has distance one,
+since two such pairs would leave at least $k-2$ common points.
+For $4\le m\le k$ Bonferroni gives deficit at least
+$m(k-1)-\bin m2\ge3k-4$. For $m\ge k+1$ use
+Lemma~\ref{lem:div} with $u=k-1$. The last identity follows from
+Theorem~\ref{th:window}.
+\checked{HalfDeficits}{half_tau_three_maximum}{144}
+{\footnotesize\noindent\src{HalfDeficits}{half_tau_two_maximum}{36}.}
+
+The sizes $1,3,6$ might suggest a core of ten edges at the next
+threshold. Keeping track of the ground after each deletion yields
+an exponential lower bound.
+
+\begin{theorem}\label{th:recursion}
+Let $\HH$ be an intersecting family of $k$-sets on at most $2k$
+points with $\tau(\HH)\ge t\ge3$. Then
+\[
+ |\HH|\ge2^t-2 .
+\]
+On strictly fewer than $2k$ points the bound is $2^t-1$.
+Equality in the first bound forces the use of all $2k$ points,
+each belonging to exactly half the edges.
+\end{theorem}
+\checked{HalfRecursion}{half_core_lower}{19}
+{\footnotesize\noindent\src{HalfEquality}{half_core_regular}{16}.}
+\begin{proof}
+For $t=3$ each point misses at least three edges. On $v$ points
+$3v\le|\HH|(v-k)$, giving six edges for $v=2k$ and at least seven
+for $v<2k$. For the induction step choose a maximum-degree point.
+At most half the edges avoid it, strictly fewer if $v<2k$, by
+averaging. The avoiding family has covering number at least $t-1$
+and lives on $v-1<2k$ points. Thus at least $2^{t-1}-1$ edges
+avoid the point. Doubling, and using integrality in the strict case,
+proves the bounds. At equality the ground has size $2k$. Every point
+misses at least $2^{t-1}-1$ edges, by the strict bound after deletion
+(or the three-edge observation for $t=3$). The average number missed
+is exactly $2^{t-1}-1$, so every point attains it.
+\end{proof}
+
+\begin{theorem}\label{th:higher}
+Let $t\ge3$, $n=2k+1$, $k\ge2^t$, and $q=2^t-2$.
+Every intersecting family with $\tau(\F)\ge t+1$ satisfies
+\[
+ |\F|\le S-q(k-1)+\bin q2 .
+\]
+If $2^{t-1}\mid k$, there is such a family of size
+$S-(q+1)(k-1)$. If, in addition to $k\ge 2^t+2$, we have
+$k\ge\bin{2^t}2+2$, every such family with
+$|\F|\ge S-(q+1)(k-1)$ has exactly $q$ or $q+1$ edges outside
+each maximum-degree point. This last implication holds regardless of divisibility.
+\end{theorem}
+\checked{HalfRecursion}{higher_half_upper}{127}
+{\footnotesize\noindent\src{HigherCover}{projective_family}{16},
+\src{HalfRecursion}{higher_half_near}{136},
+\src{HalfRecursion}{higher_half_maximizer}{151}.}
+\begin{proof}
+Write $m=\gamma(\F)$, so $m\ge q$ by Theorem~\ref{th:recursion}
+applied to the core. For any $p\le m$ with $p+2\le k$ we have
+\[
+ S-|\F|\ge p(k-1)-\bin p2 .
+\]
+Indeed, if $m\le k$ this holds with $m$ in place of $p$ by
+Bonferroni, and the right hand side is nondecreasing through $k$.
+Otherwise Lemma~\ref{lem:div} with $u=k-1$ gives
+$(k+1)(k-2)/2$, equal to the displayed bound at $p=k-2$.
+Taking $p=q$ proves the upper bound. If $m\ge q+2$, taking
+$p=q+2$ contradicts the size hypothesis under the stronger
+conditions on $k$.
+
+For the construction, replace each nonzero vector of $\mathbb F_2^t$
+by $k/2^{t-1}$ points. For each nonzero linear functional take the
+points on which it is one. This gives $2^t-1$ distinct $k$-sets on
+$(2^t-1)k/2^{t-1}<2k$ points. Distinct functionals are independent,
+so pair intersections and distances have size $k/2$. Any $t-1$
+vectors are annihilated by a nonzero functional, hence the covering
+number is at least $t$. Complete at a new centre, allowing unused
+points. The avoidance families are disjoint and each has size $k$.
+Section~\ref{sec:core} applies since $2^t-1\le k-1$.
+\end{proof}
+
+\begin{corollary}\label{cor:five}
+For $k\ge16$ and $n=2k+1$ every intersecting family with covering
+number at least five has size at most $S-14(k-1)+91$.
+For $8\mid k$ there is an example of size $S-15(k-1)$.
+For $8\mid k$ and $k\ge122$, every maximizer has $14$ or $15$ edges
+outside each maximum-degree point.
+\end{corollary}
+\checked{HalfRecursion}{tau_five_improved}{161}
+{\footnotesize\noindent\src{HalfRecursion}{tau_five_two_sizes}{166}.}
+\begin{proof}
+Take $t=4$ and use $\bin{16}2=120$.
+\end{proof}
+
+\section{Further constructions and questions}\label{sec:questions}
+
+\paragraph{How far does the lower window extend?}
+It is natural to ask if the formula in Theorem~\ref{th:window}
+holds up to $s=\lceil(k-3)/7\rceil-1$. Lemma~\ref{lem:six} solves
+the six-edge comparison up to that point. Larger cores still have
+to be excluded. Proposition~\ref{prop:failure} rules out any further
+extension of the formula.
+
+\paragraph{Two constructions between the ranges.}
+For positive $d_i$ with $2d_i+d_{i+1}\le k$ (indices cyclic modulo
+three), take disjoint blocks of sizes $k-d_i$. Enlarge each block by
+either of two disjoint $d_i$-sets from the next block. This gives an
+intersecting core of six edges on $3k-\sum d_i$ points with covering
+number three. A two-cover would miss a block, forcing both its points
+into the next block and missing the third class. If the construction
+fits and $2n<5k+1$, pairs from different classes have distance
+$k-d_i\ge(k+1)/2$ and no common avoided set. Hence
+\[
+ L_*=6U-\sum_{i=1}^3\bin{b-d_i}r .
+\]
+\checked{CyclicRealization}{CyclicPairs.realize}{28}
+
+In a five-edge core of covering number at least three each point
+belongs to at most two edges, so all pair intersections are disjoint.
+For $k\ge4$ prescribe multiplicities $k-3$ for pair $01$, one for
+each pair from $\{0,1\}$ to $\{2,3,4\}$, and $a,c,d$ for
+$23,24,34$. Take $a,c,d\ge1$ with any two summing to at most $k-2$.
+Fill each row to size $k$ with private points. The resulting core
+has covering number three and uses $4k-3-a-c-d$ points. Two points
+cover at most four indices, and three suffice by pairing.
+\checked{FiveBlocks}{FiveBlocks.realize}{42}
+
+Table~\ref{tab:examples} gives exact deficits of examples at rank
+twenty. These are witnesses, with no optimality claim in the
+unresolved range.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rr@{\qquad\qquad}rr@{}}
+\toprule
+$n$ & $\defi(\G)$ & $n$ & $\defi(\G)$\\
+\cmidrule(r){1-2}\cmidrule(l){3-4}
+41 & 114   & 50 & 106\,366\,234\\
+42 & 1\,254 & 51 & 270\,916\,417\\
+43 & 9\,234 & 56 & 19\,932\,241\,133\\
+44 & 53\,104 & 57 & 41\,609\,154\,174\\
+46 & 1\,020\,070 & 58 & 80\,243\,301\,594\\
+\bottomrule
+\end{tabular}
+\caption{Deficits $L_*-|\G|$ at $k=20$. The
+\href{\repo/blob/v1.0.0/Tau4Covering/ExampleTable.lean}{explicit cores}
+and their counts are checked in Lean.}\label{tab:examples}
+\end{table}
+
+\paragraph{The next largest family.}
+For $n\ge12k$ the second maximum, defined by excluding all families
+contained in a copy, has deficit from $C$ in $[T/2,D_2-1]$.
+Is the seven-edge example optimal? For higher covering numbers, can
+the smaller of the two values in Corollary~\ref{cor:five} occur?
+A fourteen-edge core must use the whole $2k$-point ground,
+each point occurring seven times by Theorem~\ref{th:recursion}.
+Equivalently, record a point by the set of edge indices that miss it.
+Those sets must all have size seven, any three must have a common
+index, and no pair of indices may meet them all. The
+\src{WeightedFive}{weighted_five_construction}{20} lemma gives the
+converse construction from positive integral weights with the
+required row sums.
+
+\appendix
+\section{A finite calculation at rank four}\label{app:nine}
+\begin{proposition}
+$c(7,4,4)=c(8,4,4)=35$ and $c(9,4,4)=41$.
+\end{proposition}
+\checked{FourSets}{nine_four_attained}{33}
+{\footnotesize\noindent\href{\repo/blob/v1.0.0/verification/nine/NinePointMaximum.lean\#L9}{\texttt{nine\_four\_exact}}
+and \href{\repo/blob/v1.0.0/docs/nine-points.md}{certificate instructions}.}
+\begin{proof}
+The first two values follow from Section~\ref{sec:window}.
+On nine points mark five. Take all four-sets using exactly three
+marked points and the set of all four unmarked points. This gives
+$4\bin53+1=41$ edges. It is intersecting. Any triple of marked
+points misses the unmarked edge, and any other triple leaves at
+least three marked and one unmarked point.
+
+Suppose there were at least $42$ edges. The degree of any triple
+is at most four, since the extending points all lie in any edge
+disjoint from the triple. If all triple degrees were at most two,
+then each point would have degree at most $\lfloor2\bin82/3\rfloor=18$,
+giving at most $162$ incidences instead of at least $168$.
+Relabel a maximum-degree triple as $012$, a disjoint edge as $3456$,
+and the extending points as $345$ or $3456$.
+
+For each of these two cases use a Boolean variable per four-set.
+Forbid disjoint selected pairs, require a selected edge avoiding
+each triple, force the specified edges, cap all triple degrees at
+the chosen maximum, and require at least $42$ selected edges.
+A binary tree of unary counters encodes the cardinality constraint.
+The two formulas have $5563$ and $4608$ clauses, respectively.
+The accompanying resolution derivations prove the empty clause in
+both cases. Lean checks the reduction, the mapping of the input
+clauses and each resolution chain. No solver verdict is assumed.
+\end{proof}
+
+\section{Formal verification and availability}
+The \href{\repo/tree/v1.0.0}{versioned source} pins Lean and mathlib
+to v4.36.0. A family on $n$ labelled points is represented by
+\texttt{Finset (Finset (Fin n))}. A covering threshold means that
+every cover has at least that cardinality. The statement
+\src{Main}{attained_unique_maximum}{56} spells out admissibility and
+the action of a permutation of all $n$ points. The stability
+hypothesis excludes inclusion in any such image. The
+\href{\repo/blob/v1.0.0/docs/results.md}{result index}
+lists the declarations, including equivalent integer versions of
+rational bounds. Some numerical arguments in Lean use direct
+finite inequalities in place of the analytic estimates above.
+
+With Elan installed, the principal verification commands from a
+checkout of tag \texttt{v1.0.0} are
+\begin{verbatim}
+scripts/verify.sh
+scripts/verify-nine.sh 2
+\end{verbatim}
+The second command is needed only for Appendix~\ref{app:nine}.
+The structural theorems do not depend on computational verification
+of individual ranks below $1000$. The separate exploratory material
+for $100\le k<1000$ in the repository is outside the results claimed
+here. The proofs use the usual Lean axioms of propositional
+extensionality, choice and soundness of quotient types.
+
+\paragraph{Use of software and generative AI.}
+Claude contributed substantially to the development of the
+combinatorial arguments and to drafting and checking an earlier
+Russian manuscript. OpenAI Codex developed the Lean formalization,
+the extension in Section~\ref{sec:higher}, and the English exposition.
+Python was used for exploratory calculations and proof generation.
+The nine-point calculation uses SAT refutations translated into
+Lean proof terms. Kernel verification checks formal statements
+and their proofs. Interpreting those statements and assessing the
+literature are separate scholarly tasks.
+
+\clearpage
+\begingroup
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{EKR} P.~Erd\H os, C.~Ko and R.~Rado,
+Intersection theorems for systems of finite sets,
+\emph{Quart. J. Math. Oxford Ser. (2)} \textbf{12} (1961), 313--320.
+
+\bibitem{FOT} P.~Frankl, K.~Ota and N.~Tokushige,
+\href{https://doi.org/10.1016/0097-3165(95)90020-9}{Uniform intersecting
+families with covering number four},
+\emph{J. Combin. Theory Ser. A} \textbf{71} (1995), 127--145.
+
+\bibitem{FW} P.~Frankl and J.~Wang,
+Intersecting families with covering number three II,
+\href{https://arxiv.org/abs/2605.08603}{\mbox{arXiv:2605.08603}} (2026).
+
+\bibitem{FW5} P.~Frankl and J.~Wang,
+\href{https://doi.org/10.1016/j.disc.2025.114546}{Intersecting families
+with covering number five},
+\emph{Discrete Math.} \textbf{348} (2025), 114546.
+
+\bibitem{HM} A.~J.~W.~Hilton and E.~C.~Milner,
+Some intersection theorems for systems of finite sets,
+\emph{Quart. J. Math. Oxford Ser. (2)} \textbf{18} (1967), 369--384.
+
+\bibitem{K} A.~Kupavskii, Intersecting families with covering number 3,
+\href{https://arxiv.org/abs/2405.02621}{arXiv:2405.02621} (2024).
+
+\bibitem{KZ} A.~Kupavskii and D.~Zakharov,
+Regular bipartite graphs and intersecting families,
+\emph{J. Combin. Theory Ser. A} \textbf{155} (2018), 180--189.
+\href{https://arxiv.org/abs/1611.03129}{arXiv:1611.03129}.
+\end{thebibliography}
+\endgroup
+\end{document}

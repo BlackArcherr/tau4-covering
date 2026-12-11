@@ -1,0 +1,46 @@
+WARNING: Sandbox disabled, this run is not trustworthy.
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl _private.Tau4Covering.ExampleTable.0.Tau4Covering.ExampleTable.example_58._proof_4: lean4lean took 2496
+[anonymous]:thmDecl _private.Tau4Covering.FourSets.0.Tau4Covering.nine_four_attained._proof_1_1: lean4lean took 7515
+[anonymous]:thmDecl _private.Tau4Covering.ExampleTable.0.Tau4Covering.ExampleTable.example_50._proof_4: lean4lean took 2158
+[anonymous]:thmDecl _private.Tau4Covering.PlaneCheck.0.Tau4Covering.PuncturedPlanes.branch_0._proof_1: lean4lean took 8725
+[anonymous]:thmDecl _private.Tau4Covering.NineStructure.0.Tau4Covering.Nine.degree_point._proof_1_2: lean4lean took 27467
+[anonymous]:thmDecl _private.Tau4Covering.ExampleTable.0.Tau4Covering.ExampleTable.example_43._proof_4: lean4lean took 1706
+[anonymous]:thmDecl _private.Tau4Covering.ExampleTable.0.Tau4Covering.ExampleTable.example_51._proof_4: lean4lean took 1994
+[anonymous]:thmDecl _private.Tau4Covering.PlaneCheck.0.Tau4Covering.PuncturedPlanes.branch_7._proof_1: lean4lean took 8409
+[anonymous]:thmDecl _private.Tau4Covering.ExampleTable.0.Tau4Covering.ExampleTable.example_42._proof_4: lean4lean took 1678
+[anonymous]:thmDecl _private.Tau4Covering.FourSets.0.Tau4Covering.nine_four_attained._proof_1_2: lean4lean took 11442
+[anonymous]:thmDecl _private.Tau4Covering.CornerNumbers.0.Tau4Covering.prices_numeric._proof_1_1: lean4lean took 10230
+[anonymous]:thmDecl _private.Tau4Covering.NineFormula.0.Tau4Covering.Nine.edges_correct._proof_1_1: lean4lean took 6466
+[anonymous]:thmDecl _private.Tau4Covering.PlaneCheck.0.Tau4Covering.PuncturedPlanes.branch_5._proof_1: lean4lean took 6607
+[anonymous]:thmDecl _private.Tau4Covering.SixDistance.0.Tau4Covering.weight_bound: lean4lean took 1447
+[anonymous]:thmDecl _private.Tau4Covering.PlaneCheck.0.Tau4Covering.PuncturedPlanes.branch_3._proof_1: lean4lean took 7116
+[anonymous]:thmDecl _private.Tau4Covering.ExampleTable.0.Tau4Covering.ExampleTable.example_46._proof_4: lean4lean took 2027
+[anonymous]:thmDecl _private.Tau4Covering.ExampleTable.0.Tau4Covering.ExampleTable.example_57._proof_4: lean4lean took 2566
+[anonymous]:thmDecl _private.Tau4Covering.PlaneCheck.0.Tau4Covering.PuncturedPlanes.branch_2._proof_1: lean4lean took 7010
+[anonymous]:thmDecl _private.Tau4Covering.PlaneCheck.0.Tau4Covering.PuncturedPlanes.branch_4._proof_1: lean4lean took 7085
+[anonymous]:thmDecl _private.Tau4Covering.PlaneCheck.0.Tau4Covering.PuncturedPlanes.branch_6._proof_1: lean4lean took 8614
+[anonymous]:thmDecl _private.Tau4Covering.PlaneCheck.0.Tau4Covering.PuncturedPlanes.branch_1._proof_1: lean4lean took 8878
+[anonymous]:thmDecl _private.Tau4Covering.CornerNumbers.0.Tau4Covering.first_ratio_roundings._proof_1_2: lean4lean took 3232
+[anonymous]:thmDecl _private.Tau4Covering.FourSets.0.Tau4Covering.nine_four_attained._proof_1_3: lean4lean took 14133
+[anonymous]:thmDecl _private.Tau4Covering.ExampleTable.0.Tau4Covering.ExampleTable.example_44._proof_4: lean4lean took 2160
+[anonymous]:thmDecl _private.Tau4Covering.ExampleTable.0.Tau4Covering.ExampleTable.example_56._proof_4: lean4lean took 2345
+[anonymous]:thmDecl _private.Tau4Covering.CornerNumbers.0.Tau4Covering.first_ratio_roundings._proof_1_1: lean4lean took 1019
+[anonymous]:thmDecl _private.Tau4Covering.ExampleTable.0.Tau4Covering.ExampleTable.example_41._proof_4: lean4lean took 1545
+checked 25001 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 25000 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 25000 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Uses axioms: propext, Quot.sound, Classical.choice

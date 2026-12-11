@@ -1,0 +1,4 @@
+Lean 4.36.0, Std.Tactic.BVDecide.LRAT.check on the CNFs emitted by Tau4Covering.Nine.encode.
+accepted case 3, 5563 clauses, 237606 LRAT actions
+accepted case 4, 4608 clauses, 436230 LRAT actions
+Both refutations were also independently accepted by lrat-trim.

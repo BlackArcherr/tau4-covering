@@ -1,0 +1,1 @@
+'Tau4Covering.PuncturedPlanes.no_fourteen_plane_modification' depends on axioms: [propext, Classical.choice, Quot.sound]

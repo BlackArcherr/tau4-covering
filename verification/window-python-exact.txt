@@ -1,0 +1,2 @@
+python3 scripts/check-window.py --jobs 2
+accepted ranks=900 cells=4269

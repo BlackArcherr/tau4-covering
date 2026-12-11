@@ -1,0 +1,14 @@
+Lean 4.36.0, single-thread kernel reduction of all 36 inequalities per cell.
+Rank 100: 5 cells, 180 polynomial checks, exit status 0, 61.6 s wall time, 2269792 KiB peak RSS.
+Rank 999: 4 cells, 144 polynomial checks, exit status 0, 898.8 s wall time, 3675324 KiB peak RSS.
+Recorded 11 December 2026. A second run of the public workflow also accepted rank 100 and its extremal conclusion.
+Ordinary Lean sources for both endpoints are in kernel-ranks/.
+
+extremal_rank_100 {n : ℕ} (hn : 3 * 100 - 2 ≤ n) (c : Tau4Covering.Config (Fin n) 100) (F : Tau4Covering.Family (Fin n))
+  (sz : Set.Sized 100 ↑F) (hi : (↑F).Intersecting) (cov : Tau4Covering.CoverAtLeast F 4) :
+  Finset.card F ≤ Finset.card c.family ∧ (Finset.card F = Finset.card c.family ↔ Tau4Covering.IsCopy F c.family)
+extremal_rank_999 {n : ℕ} (hn : 3 * 999 - 2 ≤ n) (c : Tau4Covering.Config (Fin n) 999) (F : Tau4Covering.Family (Fin n))
+  (sz : Set.Sized 999 ↑F) (hi : (↑F).Intersecting) (cov : Tau4Covering.CoverAtLeast F 4) :
+  Finset.card F ≤ Finset.card c.family ∧ (Finset.card F = Finset.card c.family ↔ Tau4Covering.IsCopy F c.family)
+'extremal_rank_100' depends on axioms: [propext, Classical.choice, Quot.sound]
+'extremal_rank_999' depends on axioms: [propext, Classical.choice, Quot.sound]

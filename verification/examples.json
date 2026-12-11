@@ -1,0 +1,72 @@
+[
+  {
+    "n": 41,
+    "core": "six edges with no close pairs",
+    "U": 20,
+    "deficit": 114,
+    "gain_numerator": 0
+  },
+  {
+    "n": 42,
+    "core": "three pairs (6,6,7)",
+    "U": 210,
+    "deficit": 1254,
+    "gain_numerator": 0
+  },
+  {
+    "n": 43,
+    "core": "three pairs (4,6,8)",
+    "U": 1540,
+    "deficit": 9234,
+    "gain_numerator": 0
+  },
+  {
+    "n": 44,
+    "core": "three pairs (3,6,8)",
+    "U": 8855,
+    "deficit": 53104,
+    "gain_numerator": 20
+  },
+  {
+    "n": 46,
+    "core": "three pairs (1,5,9)",
+    "U": 177100,
+    "deficit": 1020070,
+    "gain_numerator": 42524
+  },
+  {
+    "n": 50,
+    "core": "three pairs (1,1,9)",
+    "U": 20030010,
+    "deficit": 106366234,
+    "gain_numerator": 13813820
+  },
+  {
+    "n": 51,
+    "core": "K5(9,9,9)",
+    "U": 54627300,
+    "deficit": 270916417,
+    "gain_numerator": 56847377
+  },
+  {
+    "n": 56,
+    "core": "K5(14,4,4)",
+    "U": 4059928950,
+    "deficit": 19932241133,
+    "gain_numerator": 4427332561
+  },
+  {
+    "n": 57,
+    "core": "three pairs (1,1,2)",
+    "U": 8597496600,
+    "deficit": 41609154174,
+    "gain_numerator": 9975825420
+  },
+  {
+    "n": 58,
+    "core": "three pairs (1,1,1)",
+    "U": 17672631900,
+    "deficit": 80243301594,
+    "gain_numerator": 25792489800
+  }
+]

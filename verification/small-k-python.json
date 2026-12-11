@@ -1,0 +1,24 @@
+{
+  "k_first": 100,
+  "k_last": 999,
+  "linear": {
+    "total": 843030,
+    "failed": 0
+  },
+  "window": {
+    "total": 3656554,
+    "failed": 0
+  },
+  "regression": {
+    "k": 650,
+    "n": 3056,
+    "old_core_upper": 0,
+    "corrected_core_upper": 1e-280
+  },
+  "python_files_sha256": {
+    "low_window.py": "3684c5c06128fb3de188941181cf8589048de200b4a93f4c29dcc4c9176df1a0",
+    "low_window_sweep.py": "e69042e019fef90a23b598e4bab42300ca22d558107bb232f1d0feec80e8c45e",
+    "low_cluster.py": "b2eeb6058af2be983fc1b396dd5125b5096f501639b13db98d26f8f54cdbac26",
+    "low_cluster_sweep.py": "c090028735da724520554d7bbfbf5f3880201c6e6c40bee9ae22842ecf319de9"
+  }
+}

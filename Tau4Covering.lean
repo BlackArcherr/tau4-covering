@@ -1,0 +1,17 @@
+module
+
+public import Tau4Covering.Main
+public import Tau4Covering.StabilityExample
+public import Tau4Covering.WindowExample
+public import Tau4Covering.HigherCover
+public import Tau4Covering.QuadraticGap
+public import Tau4Covering.SmallGround
+public import Tau4Covering.ClusterAccuracy
+public import Tau4Covering.DiversitySharp
+public import Tau4Covering.CountingScheme
+public import Tau4Covering.RankConclusion
+public import Tau4Covering.FarWindow
+public import Tau4Covering.ManuscriptNumbers
+public import Tau4Covering.TripleExample
+public import Tau4Covering.CommonParts
+public import Tau4Covering.SharpLinearMargin

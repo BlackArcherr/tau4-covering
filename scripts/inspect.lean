@@ -1,0 +1,66 @@
+import Tau4Covering
+
+#print Tau4Covering.ExtremalStatement
+#check @Tau4Covering.attained_unique_maximum
+
+#print axioms Tau4Covering.extremal
+#print axioms Tau4Covering.attained_unique_maximum
+#print axioms Tau4Covering.lemmaU
+#print axioms Tau4Covering.threeBlockBound
+#print axioms Tau4Covering.stability
+#print axioms Tau4Covering.stability_example
+#print axioms Tau4Covering.window_extremal
+#print axioms Tau4Covering.window_stability
+#print axioms Tau4Covering.window_many_maximizers
+#print axioms Tau4Covering.window_seven_example
+#print axioms Tau4Covering.window_failure
+#print axioms Tau4Covering.six_edge_distance
+#print axioms Tau4Covering.six_misses_exact
+#print axioms Tau4Covering.sharp_six_construction
+#print axioms Tau4Covering.exponential_core_lower
+#print axioms Tau4Covering.projective_core
+#print axioms Tau4Covering.projective_family
+#print axioms Tau4Covering.tau_five_lower
+#print axioms Tau4Covering.tau_five_upper
+#print axioms Tau4Covering.tau_five_maximizer_core
+#print axioms Tau4Covering.near_small_core
+#print axioms Tau4Covering.quadratic_diversity_fraction
+#print axioms Tau4Covering.quadratic_diversity_gap
+#print axioms Tau4Covering.small_ground_empty
+#print axioms Tau4Covering.small_ground_full
+#print axioms Tau4Covering.half_ground_maximum
+#print axioms Tau4Covering.diversity_aprime
+#print axioms Tau4Covering.diversity_sharp
+#print axioms Tau4Covering.structural_partition
+#print axioms Tau4Covering.short_rows_loss
+#print axioms Tau4Covering.missed_edge_rows
+#print axioms Tau4Covering.three_missed_blocks
+#print axioms Tau4Covering.three_block_exact
+#print axioms Tau4Covering.Config.reference_loss_error
+#print axioms Tau4Covering.cluster_cross_error
+#print axioms Tau4Covering.linear_all_critical_gap
+#print axioms Tau4Covering.mem_class_iff_contains
+#print axioms Tau4Covering.covers_iff_missed_petals
+#print axioms Tau4Covering.OrderedParts.actual_tail_count
+#print axioms Tau4Covering.OrderedParts.classify
+#print axioms Tau4Covering.OrderedParts.exceptional_cases
+#print axioms Tau4Covering.six_seven
+#print axioms Tau4Covering.geometricBox_eq_count
+#print axioms Tau4Covering.geometric_box_lower
+#print axioms Tau4Covering.geometric_box_upper
+#print axioms Tau4Covering.core_budget_general
+#print axioms Tau4Covering.budget_eight_two
+#print axioms Tau4Covering.iota_linear
+#print axioms Tau4Covering.critical_cluster_shapes
+#print axioms Tau4Covering.off_list_loss_attained
+#print axioms Tau4Covering.small_rank_linear_extremal
+#print axioms Tau4Covering.small_rank_far_extremal
+#print axioms Tau4Covering.Newton.binomialCheck_sound
+#print axioms Tau4Covering.WindowPoly.extremal_at
+#print axioms Tau4Covering.WindowPoly.rank_extremal_from_cells
+#print axioms Tau4Covering.extremal_between
+#print axioms Tau4Covering.from_certified_range
+#print axioms Tau4Covering.fourteen_shadow_margin
+#print axioms Tau4Covering.large_critical_loss_tight
+#print axioms Tau4Covering.critical_gap_740
+#print axioms Tau4Covering.linear_stability_700

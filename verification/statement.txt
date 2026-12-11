@@ -1,0 +1,86 @@
+def Tau4Covering.ExtremalStatement : Prop :=
+∀ (n k : ℕ),
+  1000 ≤ k →
+    3 * k - 2 ≤ n →
+      ∀ (c : Tau4Covering.Config (Fin n) k) (F : Tau4Covering.Family (Fin n)),
+        Set.Sized k ↑F →
+          (↑F).Intersecting →
+            Tau4Covering.CoverAtLeast F 4 →
+              Finset.card F ≤ Finset.card c.family ∧
+                (Finset.card F = Finset.card c.family ↔ Tau4Covering.IsCopy F c.family)
+@Tau4Covering.attained_unique_maximum : ∀ {n k : ℕ},
+  1000 ≤ k →
+    3 * k - 2 ≤ n →
+      ∃ c,
+        Set.Sized k ↑c.family ∧
+          (↑c.family).Intersecting ∧
+            Tau4Covering.CoverAtLeast c.family 4 ∧
+              (∃ D, D.card = 4 ∧ Tau4Covering.Covers c.family D) ∧
+                ∀ (F : Tau4Covering.Family (Fin n)),
+                  (∀ A ∈ F, A.card = k) →
+                    (∀ A ∈ F, ∀ B ∈ F, (A ∩ B).Nonempty) →
+                      (∀ (D : Finset (Fin n)), D.card < 4 → ∃ A ∈ F, Disjoint D A) →
+                        Finset.card F ≤ Finset.card c.family ∧
+                          (Finset.card F = Finset.card c.family ↔
+                            ∃ σ, F = Finset.image (fun A => Finset.map (Equiv.toEmbedding σ) A) c.family)
+'Tau4Covering.extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.attained_unique_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.lemmaU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.threeBlockBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.stability_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.window_extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.window_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.window_many_maximizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.window_seven_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.window_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.six_edge_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.six_misses_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.sharp_six_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.exponential_core_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.projective_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.projective_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.tau_five_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.tau_five_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.tau_five_maximizer_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.near_small_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.quadratic_diversity_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.quadratic_diversity_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.small_ground_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.small_ground_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.half_ground_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.diversity_aprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.diversity_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.structural_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.short_rows_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.missed_edge_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.three_missed_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.three_block_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.Config.reference_loss_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.cluster_cross_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.linear_all_critical_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.mem_class_iff_contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.covers_iff_missed_petals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.OrderedParts.actual_tail_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.OrderedParts.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.OrderedParts.exceptional_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.six_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.geometricBox_eq_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.geometric_box_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.geometric_box_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.core_budget_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.budget_eight_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.iota_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.critical_cluster_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.off_list_loss_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.small_rank_linear_extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.small_rank_far_extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.Newton.binomialCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.WindowPoly.extremal_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.WindowPoly.rank_extremal_from_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.extremal_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.from_certified_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.fourteen_shadow_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.large_critical_loss_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.critical_gap_740' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.linear_stability_700' depends on axioms: [propext, Classical.choice, Quot.sound]

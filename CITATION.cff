@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite this version of the Lean formalization together with the accompanying paper."
+title: "Intersecting families with covering number at least four"
+type: software
+authors:
+  - family-names: Russkin
+    given-names: Nikolay
+    email: rnsrusskin@gmail.com
+version: 1.0.0
+repository-code: "https://github.com/BlackArcherr/tau4-covering"
+url: "https://github.com/BlackArcherr/tau4-covering/tree/v1.0.0"
+license: Apache-2.0
+keywords:
+  - Lean
+  - mathlib
+  - extremal set theory
+  - intersecting families
