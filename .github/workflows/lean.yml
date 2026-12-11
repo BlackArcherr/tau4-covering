@@ -36,14 +36,8 @@ jobs:
           for p in 3 4; do
             lake env lean --run scripts/check-nine.lean check "$p" "verification/nine/case-$p.lrat"
           done
-      - name: Install Bubblewrap
-        run: sudo apt-get update && sudo apt-get install -y bubblewrap
-      - name: Replay exports with all six kernels
-        run: |
-          for group in proofs paper supplement; do
-            "scripts/export-$group.sh"
-            lake check --paranoid --from-export=".lake/build/tau4-$group.ndjson"
-          done
+      - name: Replay exports with all six kernels in a read-only container
+        run: scripts/replay-ci.sh
       - name: Build the unconditional nine-point theorem
         if: inputs.nine
         run: scripts/verify-nine.sh 1

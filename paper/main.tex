@@ -27,7 +27,7 @@
 \newcommand{\bin}[2]{\binom{#1}{#2}}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\repo}{https://github.com/BlackArcherr/tau4-covering}
-\newcommand{\src}[3]{\href{\repo/blob/v1.0.0/Tau4Covering/#1.lean\#L#3}{\texttt{\detokenize{#2}}}}
+\newcommand{\src}[3]{\href{\repo/blob/v1.1.0/Tau4Covering/#1.lean\#L#3}{\texttt{\detokenize{#2}}}}
 \newcommand{\checked}[3]{\par\nobreak\smallskip{\footnotesize\noindent
   \textcolor{ink}{Lean}\enspace\src{#1}{#2}{#3}\par}}
 \newcommand{\vnu}[2]{\nu_{#1}^{#2}}
@@ -52,13 +52,13 @@ construction and give an example within a constant factor of that bound.
 At the other end, for $n=2k+1+s$ and $k\ge10s+13$, we determine the
 maximum and characterize all maximizers. There are at least
 $\lfloor k/6\rfloor$ isomorphism classes. On $2k+1$ points we also
-obtain a pair of consecutive bounds on the core size for higher covering numbers
-under a divisibility assumption. For $8\mid k$ and $k\ge122$, at threshold five every maximizer
-has core size $14$ or $15$ at any maximum-degree point. The proofs are formalized in Lean~4.
+bound the core size between consecutive integers for higher covering
+numbers. For covering number at least five and every $k\ge122$,
+each maximizer has $14$ or $15$ edges avoiding any maximum-degree point. The proofs are formalized in Lean~4.
 \end{abstract}
 
 \noindent\textit{2020 Mathematics Subject Classification.} 05D05, 05B40.\\
-\textit{Formal proofs.} \href{\repo/tree/v1.0.0}{github.com/BlackArcherr/tau4-covering, v1.0.0}.
+\textit{Formal proofs.} \href{\repo/tree/v1.1.0}{github.com/BlackArcherr/tau4-covering, v1.1.0}.
 
 
 \section{Results}
@@ -1206,16 +1206,17 @@ Every intersecting family with $\tau(\F)\ge t+1$ satisfies
 \[
  |\F|\le S-q(k-1)+\bin q2 .
 \]
-If $2^{t-1}\mid k$, there is such a family of size
-$S-(q+1)(k-1)$. If, in addition to $k\ge 2^t+2$, we have
-$k\ge\bin{2^t}2+2$, every such family with
-$|\F|\ge S-(q+1)(k-1)$ has exactly $q$ or $q+1$ edges outside
-each maximum-degree point. This last implication holds regardless of divisibility.
+A family of size $S-(q+1)(k-1)$ exists if $2^{t-1}\mid k$
+or if $k\ge\bin{2^t}2+2$ (which implies $k\ge 2^t+2$).
+Under the latter condition every family
+of at least this size satisfying the same intersection and covering
+conditions has exactly $q$ or $q+1$ edges outside each maximum-degree
+point. In particular this holds for all maximizers.
 \end{theorem}
 \checked{HalfRecursion}{higher_half_upper}{127}
 {\footnotesize\noindent\src{HigherCover}{projective_family}{16},
 \src{HalfRecursion}{higher_half_near}{136},
-\src{HalfRecursion}{higher_half_maximizer}{151}.}
+\src{RoundedCore}{higher_half_all}{186}.}
 \begin{proof}
 Write $m=\gamma(\F)$, so $m\ge q$ by Theorem~\ref{th:recursion}
 applied to the core. For any $p\le m$ with $p+2\le k$ we have
@@ -1230,7 +1231,7 @@ Taking $p=q$ proves the upper bound. If $m\ge q+2$, taking
 $p=q+2$ contradicts the size hypothesis under the stronger
 conditions on $k$.
 
-For the construction, replace each nonzero vector of $\mathbb F_2^t$
+When $2^{t-1}\mid k$, replace each nonzero vector of $\mathbb F_2^t$
 by $k/2^{t-1}$ points. For each nonzero linear functional take the
 points on which it is one. This gives $2^t-1$ distinct $k$-sets on
 $(2^t-1)k/2^{t-1}<2k$ points. Distinct functionals are independent,
@@ -1239,17 +1240,33 @@ vectors are annihilated by a nonzero functional, hence the covering
 number is at least $t$. Complete at a new centre, allowing unused
 points. The avoidance families are disjoint and each has size $k$.
 Section~\ref{sec:core} applies since $2^t-1\le k-1$.
+
+To remove the divisibility condition, put $\ell=2^{t-1}$ and suppose
+$k\ge \ell(2\ell-1)+2$. Take $a=\lfloor k/\ell\rfloor+1$ and $K=a\ell$.
+Use the binary construction at rank $K$. Its support still fits:
+$a\ge2\ell$, $K\le k+\ell$ and
+\[
+ (2\ell-1)a=2K-a\le2k .
+\]
+Shrink each edge to any $k$ of its points. Every cover of the
+shrunken family covers the original. Pair intersections retain at
+least $K/2-2(K-k)>0$ points, and each directed difference retains
+at least $K/2-(K-k)\ge2$ points, since $\ell\ge4$ and $k\ge7\ell+2$.
+Thus the edges stay distinct and intersecting, and their avoidance
+families are again disjoint. Completing gives the same size.
 \end{proof}
+\checked{RoundedCore}{rounded_projective_core}{41}
+{\footnotesize\noindent\src{RoundedCore}{rounded_projective_family}{145}.}
 
 \begin{corollary}\label{cor:five}
 For $k\ge16$ and $n=2k+1$ every intersecting family with covering
 number at least five has size at most $S-14(k-1)+91$.
-For $8\mid k$ there is an example of size $S-15(k-1)$.
-For $8\mid k$ and $k\ge122$, every maximizer has $14$ or $15$ edges
+For $8\mid k$ or $k\ge122$ there is an example of size $S-15(k-1)$.
+For every $k\ge122$, each maximizer has $14$ or $15$ edges
 outside each maximum-degree point.
 \end{corollary}
 \checked{HalfRecursion}{tau_five_improved}{161}
-{\footnotesize\noindent\src{HalfRecursion}{tau_five_two_sizes}{166}.}
+{\footnotesize\noindent\src{RoundedCore}{tau_five_all}{196}.}
 \begin{proof}
 Take $t=4$ and use $\bin{16}2=120$.
 \end{proof}
@@ -1304,7 +1321,7 @@ $n$ & $\defi(\G)$ & $n$ & $\defi(\G)$\\
 \bottomrule
 \end{tabular}
 \caption{Deficits $L_*-|\G|$ at $k=20$. The
-\href{\repo/blob/v1.0.0/Tau4Covering/ExampleTable.lean}{explicit cores}
+\href{\repo/blob/v1.1.0/Tau4Covering/ExampleTable.lean}{explicit cores}
 and their counts are checked in Lean.}\label{tab:examples}
 \end{table}
 
@@ -1328,8 +1345,8 @@ required row sums.
 $c(7,4,4)=c(8,4,4)=35$ and $c(9,4,4)=41$.
 \end{proposition}
 \checked{FourSets}{nine_four_attained}{33}
-{\footnotesize\noindent\href{\repo/blob/v1.0.0/verification/nine/NinePointMaximum.lean\#L9}{\texttt{nine\_four\_exact}}
-and \href{\repo/blob/v1.0.0/docs/nine-points.md}{certificate instructions}.}
+{\footnotesize\noindent\href{\repo/blob/v1.1.0/verification/nine/NinePointMaximum.lean\#L9}{\texttt{nine\_four\_exact}}
+and \href{\repo/blob/v1.1.0/docs/nine-points.md}{certificate instructions}.}
 \begin{proof}
 The first two values follow from Section~\ref{sec:window}.
 On nine points mark five. Take all four-sets using exactly three
@@ -1358,20 +1375,20 @@ clauses and each resolution chain. No solver verdict is assumed.
 \end{proof}
 
 \section{Formal verification and availability}
-The \href{\repo/tree/v1.0.0}{versioned source} pins Lean and mathlib
+The \href{\repo/tree/v1.1.0}{versioned source} pins Lean and mathlib
 to v4.36.0. A family on $n$ labelled points is represented by
 \texttt{Finset (Finset (Fin n))}. A covering threshold means that
 every cover has at least that cardinality. The statement
 \src{Main}{attained_unique_maximum}{56} spells out admissibility and
 the action of a permutation of all $n$ points. The stability
 hypothesis excludes inclusion in any such image. The
-\href{\repo/blob/v1.0.0/docs/results.md}{result index}
+\href{\repo/blob/v1.1.0/docs/results.md}{result index}
 lists the declarations, including equivalent integer versions of
 rational bounds. Some numerical arguments in Lean use direct
 finite inequalities in place of the analytic estimates above.
 
 With Elan installed, the principal verification commands from a
-checkout of tag \texttt{v1.0.0} are
+checkout of tag \texttt{v1.1.0} are
 \begin{verbatim}
 scripts/verify.sh
 scripts/verify-nine.sh 2
@@ -1394,7 +1411,6 @@ Lean proof terms. Kernel verification checks formal statements
 and their proofs. Interpreting those statements and assessing the
 literature are separate scholarly tasks.
 
-\clearpage
 \begingroup
 \begin{thebibliography}{9}
 \raggedright

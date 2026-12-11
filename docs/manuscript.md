@@ -9,7 +9,7 @@ For the December English preprint use the [current index](results.md). The earli
 | §9, the two additional five-decimal roundings | [Ratios for ranks 1000 and 3000](../Tau4Covering/CornerNumbers.lean) |
 | Б.2 and В.5 including positivity of the stated rational loss | [Exact margins](../Tau4Covering/ExactMargins.lean) |
 | Б.5, Б.7–9, listed triples and larger clusters | [Heart](../Tau4Covering/Clusters.lean) · [Exact triple counts](../Tau4Covering/ListedTriples.lean) · [Four-edge bound](../Tau4Covering/ClusterTriples.lean) |
-| Strengthening of Г.1, Г.3 and Д.5 after the November draft | [General recursion, 14–15 at threshold five](../Tau4Covering/HalfRecursion.lean) · [Regularity at equality](../Tau4Covering/HalfEquality.lean) |
+| Strengthening of Г.1, Г.3 and Д.5 after the November draft | [General recursion, 14–15 at threshold five](../Tau4Covering/HalfRecursion.lean) · [All ranks from 122](../Tau4Covering/RoundedCore.lean) · [Regularity at equality](../Tau4Covering/HalfEquality.lean) |
 | Main theorem, admissibility, attainment, and uniqueness under ambient permutations | [Main](../Tau4Covering/Main.lean#L56) |
 | Theorem У in both ranges and the common lower bound 0.0008 T | [Stability](../Tau4Covering/Stability.lean#L97) |
 | Lemma 9.1 and Example 9.2, including the exact size and noncontainment in every copy | [Sharp loss](../Tau4Covering/SharpExtraEdge.lean#L158) · [Example](../Tau4Covering/StabilityExample.lean#L36) |

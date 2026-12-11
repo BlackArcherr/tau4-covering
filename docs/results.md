@@ -25,7 +25,7 @@ All names below live in `Tau4Covering`. The [PDF](../paper/main.pdf) links direc
 | Lemmas 9.1–9.2 | [Support](../Tau4Covering/HalfGround.lean), [close pairs and Bonferroni](../Tau4Covering/WindowPairs.lean), [distance](../Tau4Covering/SixDistance.lean) |
 | Theorem 9.3 | [Positive rational margin and stability](../Tau4Covering/ExactMargins.lean), [seven-edge example](../Tau4Covering/WindowExample.lean) |
 | Proposition 9.4 | [Attainment of the rounded distance](../Tau4Covering/WindowConstruction.lean), [failure of the formula beyond the stated point](../Tau4Covering/WindowFamilies.lean) |
-| Theorems 10.1–10.2 and Corollary 10.3 | [Exponential bound, general deficit and two consecutive sizes](../Tau4Covering/HalfRecursion.lean), [regularity at equality](../Tau4Covering/HalfEquality.lean), [binary core](../Tau4Covering/BinaryCore.lean), [completion](../Tau4Covering/HigherCover.lean) |
+| Theorems 10.1–10.2 and Corollary 10.3 | [Exponential bound, general deficit and two consecutive sizes](../Tau4Covering/HalfRecursion.lean), [regularity at equality](../Tau4Covering/HalfEquality.lean), [binary core](../Tau4Covering/BinaryCore.lean), [completion](../Tau4Covering/HigherCover.lean) and [rounding for arbitrary ranks](../Tau4Covering/RoundedCore.lean) |
 | Section 11 and Table 2 | [Cyclic pairs](../Tau4Covering/CyclicRealization.lean), [five-edge cores](../Tau4Covering/FiveBlocks.lean), [rank-20 witnesses](../Tau4Covering/ExampleTable.lean) and [weighted incidence types](../Tau4Covering/WeightedFive.lean) |
 | Proposition A.1 | [Seven, eight and the lower bound on nine points](../Tau4Covering/FourSets.lean). The [unconditional nine-point theorem](../verification/nine/NinePointMaximum.lean#L9) needs the [separate kernel build](nine-points.md). |
 

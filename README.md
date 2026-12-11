@@ -20,14 +20,14 @@ Take a centre outside three disjoint blocks $X,Y,Z$ of $k-1$ points. Mark two di
 
 * [Stability](Tau4Covering/StabilityStatement.lean#L13) gives the two loss bounds, including the sharper linear constant $7/10000$, and a matching-order example. It excludes **containment** in any copy.
 * [The lower window](Tau4Covering/WindowTheorem.lean#L48) gives the exact answer for $n=2k+1+s$ and $k\ge10s+13$. It characterizes all maximizers. There are [at least $\lfloor k/6\rfloor$ isomorphism classes](Tau4Covering/WindowDesigns.lean#L96).
-* [Higher thresholds](Tau4Covering/HalfRecursion.lean#L19) give a lower bound of $2^t-2$ on the number of edges of an intersecting core of covering number at least $t\ge3$ on at most $2k$ points. [Equality forces regularity](Tau4Covering/HalfEquality.lean). At covering threshold five on $2k+1$ points, [every maximizer](Tau4Covering/HalfRecursion.lean#L166) has 14 or 15 edges outside each maximum-degree point when $8\mid k$ and $k\ge122$.
+* [Higher thresholds](Tau4Covering/HalfRecursion.lean#L19) give a lower bound of $2^t-2$ on the number of edges of an intersecting core of covering number at least $t\ge3$ on at most $2k$ points. [Equality forces regularity](Tau4Covering/HalfEquality.lean). At covering threshold five on $2k+1$ points, [every maximizer](Tau4Covering/RoundedCore.lean#L196) has 14 or 15 edges outside each maximum-degree point for every $k\ge122$. [Trimming the binary construction](Tau4Covering/RoundedCore.lean#L41) removes the divisibility assumption of [v1.0.0](https://github.com/BlackArcherr/tau4-covering/tree/v1.0.0).
 
 ### Reproduce the proofs
 
 Use Linux with Bash, Python 3.10+ and [Elan](https://lean-lang.org/install/). Lean and mathlib are pinned to **v4.36.0**. From a terminal run
 
 ```sh
-git clone --branch v1.0.0 --depth 1 https://github.com/BlackArcherr/tau4-covering.git
+git clone --branch v1.1.0 --depth 1 https://github.com/BlackArcherr/tau4-covering.git
 cd tau4-covering
 scripts/verify.sh
 ```
@@ -40,6 +40,6 @@ The [optional work on ranks 100 through 999](docs/window-certificates.md) has a 
 
 ### Citation and provenance
 
-Please cite the [tagged source](https://github.com/BlackArcherr/tau4-covering/tree/v1.0.0) with the paper. [CITATION.cff](CITATION.cff) supplies software metadata. Code is licensed under [Apache-2.0](LICENSE), the paper under [CC BY 4.0](paper/LICENSE.md).
+Please cite the [tagged source](https://github.com/BlackArcherr/tau4-covering/tree/v1.1.0) with the paper. [CITATION.cff](CITATION.cff) supplies software metadata. Code is licensed under [Apache-2.0](LICENSE), the paper under [CC BY 4.0](paper/LICENSE.md).
 
 Claude contributed to the combinatorial arguments and an earlier Russian draft. OpenAI Codex developed the Lean proofs, the higher-threshold extension and the English exposition. The preprint describes the use of software. Formal verification establishes the Lean statements. Mathematical correspondence and priority remain matters for human review.

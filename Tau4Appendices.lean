@@ -30,3 +30,4 @@ public import Tau4Covering.ExactMargins
 public import Tau4Covering.HalfEquality
 public import Tau4Covering.ListedTriples
 public import Tau4Covering.StabilityStatement
+public import Tau4Covering.RoundedCore

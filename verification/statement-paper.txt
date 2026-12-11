@@ -13,3 +13,7 @@
 'Tau4Covering.half_core_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Tau4Covering.listed_triple_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Tau4Covering.sharp_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.rounded_projective_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.rounded_projective_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.higher_half_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tau4Covering.tau_five_all' depends on axioms: [propext, Classical.choice, Quot.sound]

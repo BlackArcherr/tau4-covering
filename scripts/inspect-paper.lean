@@ -15,3 +15,7 @@ import Tau4Appendices
 #print axioms Tau4Covering.half_core_regular
 #print axioms Tau4Covering.listed_triple_loss
 #print axioms Tau4Covering.sharp_stability
+#print axioms Tau4Covering.rounded_projective_core
+#print axioms Tau4Covering.rounded_projective_family
+#print axioms Tau4Covering.higher_half_all
+#print axioms Tau4Covering.tau_five_all
