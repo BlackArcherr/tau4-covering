@@ -20,6 +20,9 @@ for suffix in '' -supplement -paper; do
   lake env lean "scripts/inspect$suffix.lean" > ".lake/build/statement$suffix.txt" ||
     { cat ".lake/build/statement$suffix.txt"; exit 1; }
 done
+lake env lean scripts/read-statements.lean > .lake/build/article-types.txt ||
+  { cat .lake/build/article-types.txt; exit 1; }
+diff -u verification/article-types.txt .lake/build/article-types.txt
 python3 scripts/audit.py
 if [[ $replay == yes ]]; then
   for group in proofs paper supplement; do

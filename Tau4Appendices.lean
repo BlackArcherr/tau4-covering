@@ -31,3 +31,5 @@ public import Tau4Covering.HalfEquality
 public import Tau4Covering.ListedTriples
 public import Tau4Covering.StabilityStatement
 public import Tau4Covering.RoundedCore
+public import Tau4Covering.ArticleStability
+public import Tau4Covering.ArticleHigher

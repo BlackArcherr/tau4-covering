@@ -38,9 +38,28 @@ jobs:
           done
       - name: Replay exports with all six kernels in a read-only container
         run: scripts/replay-ci.sh
-      - name: Build the unconditional nine-point theorem
-        if: inputs.nine
-        run: scripts/verify-nine.sh 1
+
+  nine:
+    if: github.event_name == 'push' || inputs.nine
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      LEAN_NUM_THREADS: "3"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: 'false'
+          use-mathlib-cache: 'false'
+      - name: Prepare dependencies for the finite proof
+        run: |
+          mapfile -t modules < <(awk '/^(public )?import Mathlib\./ {print $NF}' Tau4Covering/*.lean | sort -u)
+          lake exe cache get "${modules[@]}"
+          lake build Tau4Covering.Article Tau4Covering.ResolutionInput
+      - name: Build the unconditional nine-point theorem and Proposition A.1
+        run: scripts/verify-nine.sh 2
 
   pdf:
     runs-on: ubuntu-24.04

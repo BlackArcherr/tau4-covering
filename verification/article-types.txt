@@ -1,0 +1,111 @@
+def Tau4Covering.Covers.{u_1} : {α : Type u_1} → Family α → Finset α → Prop :=
+fun {α} F D => ∀ A ∈ F, ∃ a ∈ D, a ∈ A
+def Tau4Covering.Article.Admissible : {n : ℕ} → ℕ → ℕ → Family (Fin n) → Prop :=
+fun {n} k t F =>
+  (∀ A ∈ F, A.card = k) ∧ (∀ A ∈ F, ∀ B ∈ F, (A ∩ B).Nonempty) ∧ ∀ (D : Finset (Fin n)), Covers F D → t ≤ D.card
+def Tau4Covering.Article.c : ℕ → ℕ → ℕ → ℕ :=
+fun n k t => (Finset.filter (Admissible k t) Finset.univ).sup Finset.card
+def Tau4Covering.Article.Maximizer : {n : ℕ} → ℕ → ℕ → Family (Fin n) → Prop :=
+fun {n} k t F => Admissible k t F ∧ Finset.card F = c n k t
+def Tau4Covering.IsCopy : {n : ℕ} → Family (Fin n) → Family (Fin n) → Prop :=
+fun {n} F G => ∃ σ, F = Finset.image (fun A => Finset.map (Equiv.toEmbedding σ) A) G
+def Tau4Covering.Article.Outside : {n : ℕ} → ℕ → Family (Fin n) → Prop :=
+fun {n} k F => Admissible k 4 F ∧ ¬∃ H, F ⊆ H ∧ Maximizer k 4 H
+def Tau4Covering.SixCompletion : {n : ℕ} → ℕ → Family (Fin n) → Prop :=
+fun {n} k H =>
+  ∃ x G,
+    Finset.card G = 6 ∧
+      (∀ A ∈ G, A ⊆ Finset.univ.erase x) ∧
+        Set.Sized k ↑G ∧ (↑G).Intersecting ∧ CoverAtLeast G 3 ∧ H = Tau4Covering.star Finset.univ x (k - 1) G
+def Tau4Covering.windowDelta : ℕ → ℕ → ℚ :=
+fun k s =>
+  have U := ↑((k + s).choose (k - 1));
+  have P := ↑((k + s - 1).choose (k - 1));
+  if s = 0 then ↑k - 23 / 2 else min (U / (↑s + 2)) (U - 11 * P) - 6 * ↑s - 7
+def Tau4Covering.Article.degree : {n : ℕ} → Family (Fin n) → Fin n → ℕ :=
+fun {n} F x => {x_1 ∈ F | x ∈ x_1}.card
+@cover_iff_avoidance : ∀ {n : ℕ} (F : Family (Fin n)) (t : ℕ),
+  (∀ (D : Finset (Fin n)), Covers F D → t ≤ D.card) ↔ ∀ (D : Finset (Fin n)), D.card < t → ∃ A ∈ F, Disjoint D A
+@Config.exists_relabel : ∀ {α : Type u_1} [inst : DecidableEq α] {k : ℕ} [inst_1 : Fintype α] (c d : Config α k),
+  ∃ e, e c.center = d.center ∧ relabel e c.core = d.core ∧ relabel e c.family = d.family
+@copy_admissible : ∀ {n k : ℕ},
+  7 ≤ k →
+    3 * k - 2 ≤ n →
+      ∀ (C : Config (Fin n) k) {F : Family (Fin n)}, IsCopy F C.family → Admissible k 4 F ∧ ∃ D, D.card = 4 ∧ Covers F D
+@main_theorem : ∀ {n k : ℕ},
+  1000 ≤ k →
+    3 * k - 2 ≤ n →
+      Nonempty (Config (Fin n) k) ∧
+        ∀ (C : Config (Fin n) k),
+          c n k 4 = Finset.card C.family ∧ ∀ (F : Family (Fin n)), Maximizer k 4 F ↔ IsCopy F C.family
+@Article.stability : ∀ {n k : ℕ},
+  1000 ≤ k →
+    3 * k - 2 ≤ n →
+      have b := n - 1 - k;
+      have T := ↑((b - 1).choose (k - 3)) - ↑((b - k).choose (k - 3));
+      have U := ↑(b.choose (k - 1));
+      have D₂ := ↑((b - 2).choose (k - 3)) - ↑((b - k - 1).choose (k - 3));
+      have loss := fun F => ↑(c n k 4) - ↑(Finset.card F);
+      (∀ (F : Family (Fin n)),
+          Outside k F → (n ≤ 12 * k → 7 * U / 10000 ≤ loss F) ∧ (12 * k ≤ n → T / 2 ≤ loss F) ∧ T / 1250 ≤ loss F) ∧
+        ∃ E, Outside k E ∧ loss E = D₂ - 1 ∧ D₂ - 1 < T
+@lower_window : ∀ {n k s : ℕ},
+  10 * s + 13 ≤ k →
+    n = 2 * k + 1 + s →
+      c n k 4 + 6 * (k + s).choose (k - 1) = (n - 1).choose (k - 1) + 6 ∧
+        (∀ (F : Family (Fin n)), Maximizer k 4 F ↔ SixCompletion k F) ∧
+          ∃ F, (∀ (i : Fin (k / 6)), Maximizer k 4 (F i)) ∧ ∀ (i j : Fin (k / 6)), i ≠ j → ¬IsCopy (F i) (F j)
+@lower_window_stability : ∀ {n k s : ℕ},
+  10 * s + 13 ≤ k →
+    n = 2 * k + 1 + s →
+      0 < windowDelta k s ∧ ∀ (F : Family (Fin n)), Outside k F → ↑(Finset.card F) + windowDelta k s ≤ ↑(c n k 4)
+@lower_window_example : ∀ {n k : ℕ}, 13 ≤ k → n = 2 * k + 1 → ∃ F, Outside k F ∧ Finset.card F + (k - 2) = c n k 4
+@core_size : ∀ {n k t : ℕ},
+  3 ≤ t →
+    n ≤ 2 * k →
+      ∀ (F : Family (Fin n)),
+        Admissible k t F →
+          2 ^ t - 2 ≤ Finset.card F ∧
+            (n < 2 * k → 2 ^ t - 1 ≤ Finset.card F) ∧
+              (Finset.card F = 2 ^ t - 2 →
+                n = 2 * k ∧ Finset.biUnion F id = Finset.univ ∧ ∀ (x : Fin n), 2 * degree F x = Finset.card F)
+@maximum_degree_iff : ∀ {n : ℕ} (F : Family (Fin n)) (x : Fin n),
+  (∀ (y : Fin n), degree F y ≤ degree F x) ↔ ∀ (y : Fin n), Finset.card (away F x) ≤ Finset.card (away F y)
+@higher_thresholds : ∀ {n k t : ℕ},
+  3 ≤ t →
+    2 ^ t ≤ k →
+      n = 2 * k + 1 →
+        have q := 2 ^ t - 2;
+        have S := (2 * k).choose (k - 1);
+        (∀ (F : Family (Fin n)), Admissible k (t + 1) F → Finset.card F + q * (k - 1) ≤ S + q.choose 2) ∧
+          (2 ^ (t - 1) ∣ k ∨ (2 ^ t).choose 2 + 2 ≤ k →
+              ∃ F, Admissible k (t + 1) F ∧ Finset.card F + (q + 1) * (k - 1) = S) ∧
+            ((2 ^ t).choose 2 + 2 ≤ k →
+              ∀ (F : Family (Fin n)),
+                Admissible k (t + 1) F →
+                  S ≤ Finset.card F + (q + 1) * (k - 1) →
+                    ∀ (x : Fin n),
+                      (∀ (y : Fin n), degree F y ≤ degree F x) →
+                        Finset.card (away F x) = q ∨ Finset.card (away F x) = q + 1)
+@higher_maximizers : ∀ {n k t : ℕ},
+  3 ≤ t →
+    (2 ^ t).choose 2 + 2 ≤ k →
+      n = 2 * k + 1 →
+        ∀ (F : Family (Fin n)),
+          Maximizer k (t + 1) F →
+            ∀ (x : Fin n),
+              (∀ (y : Fin n), degree F y ≤ degree F x) →
+                Finset.card (away F x) = 2 ^ t - 2 ∨ Finset.card (away F x) = 2 ^ t - 1
+@threshold_five : ∀ {n k : ℕ},
+  16 ≤ k →
+    n = 2 * k + 1 →
+      (∀ (F : Family (Fin n)), Admissible k 5 F → Finset.card F + 14 * (k - 1) ≤ (2 * k).choose (k - 1) + 91) ∧
+        (8 ∣ k ∨ 122 ≤ k → ∃ G, Admissible k 5 G ∧ Finset.card G + 15 * (k - 1) = (2 * k).choose (k - 1)) ∧
+          (122 ≤ k →
+            ∀ (F : Family (Fin n)),
+              Maximizer k 5 F →
+                ∀ (x : Fin n),
+                  (∀ (y : Fin n), degree F y ≤ degree F x) → Finset.card (away F x) = 14 ∨ Finset.card (away F x) = 15)
+@four_maximum : ∀ {n m : ℕ},
+  (∃ F, FourAdmissible n F ∧ Finset.card F = m ∧ ∀ (G : Family (Fin n)), FourAdmissible n G → Finset.card G ≤ m) →
+    c n 4 4 = m ∧ ∃ F, Maximizer 4 4 F

@@ -27,7 +27,7 @@
 \newcommand{\bin}[2]{\binom{#1}{#2}}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\repo}{https://github.com/BlackArcherr/tau4-covering}
-\newcommand{\src}[3]{\href{\repo/blob/v1.1.0/Tau4Covering/#1.lean\#L#3}{\texttt{\detokenize{#2}}}}
+\newcommand{\src}[3]{\href{\repo/blob/v1.2.0/Tau4Covering/#1.lean\#L#3}{\texttt{\detokenize{#2}}}}
 \newcommand{\checked}[3]{\par\nobreak\smallskip{\footnotesize\noindent
   \textcolor{ink}{Lean}\enspace\src{#1}{#2}{#3}\par}}
 \newcommand{\vnu}[2]{\nu_{#1}^{#2}}
@@ -58,17 +58,17 @@ each maximizer has $14$ or $15$ edges avoiding any maximum-degree point. The pro
 \end{abstract}
 
 \noindent\textit{2020 Mathematics Subject Classification.} 05D05, 05B40.\\
-\textit{Formal proofs.} \href{\repo/tree/v1.1.0}{github.com/BlackArcherr/tau4-covering, v1.1.0}.
+\textit{Formal proofs.} \href{\repo/tree/v1.2.0}{github.com/BlackArcherr/tau4-covering, v1.2.0}.
 
 
 \section{Results}
 
 A family $\F\subseteq\bin{[n]}k$ is \emph{intersecting} if every two of
 its members meet. A \emph{cover}, or transversal, is a set meeting all
-members. Write $\tau(\F)$ for the minimum size of a cover and
-$c(n,k,t)$ for the largest size of an intersecting family with
-$\tau(\F)\ge t$ when such families exist. Isomorphisms are permutations
-of the whole ground set.
+members. Write $\tau(\F)$ for the minimum size of a cover.
+At threshold $t$ a family is \emph{admissible} if it is intersecting
+and $\tau(\F)\ge t$. Write $c(n,k,t)$ for the largest size of such
+a family when one exists. Isomorphisms permute the whole ground set.
 
 Take a centre $x$ and disjoint $(k-1)$-sets $X,Y,Z$ outside $x$.
 Mark two distinct points in each, with lower-case letters denoting the
@@ -87,11 +87,11 @@ It requires $1+3(k-1)=3k-2$ points.
 
 \enlargethispage{0.6\baselineskip}
 \begin{theorem}\label{th:main}
-For $k\ge1000$ and $n\ge3k-2$,
-$c(n,k,4)=|\cstar|$. Equality holds precisely for the copies of
-$\cstar$.
+For $k\ge1000$ and $n\ge3k-2$, every choice of the configuration
+above gives $c(n,k,4)=|\cstar|$. A family of $k$-sets is a maximizer
+if and only if it is a copy of $\cstar$.
 \end{theorem}
-\checked{Main}{attained_unique_maximum}{56}
+\checked{Article}{Article.main_theorem}{92}
 
 \newpage
 Throughout the paper we write
@@ -128,21 +128,21 @@ with loss exactly
  D_2-1<T,\qquad D_2=\bin{b-2}{k-3}-\bin{b-k-1}{k-3}.
 \]
 \end{theorem}
-\checked{StabilityStatement}{sharp_stability}{13}
-{\footnotesize\noindent\src{SharpLinearMargin}{linear_stability_700}{262}.}
-{\footnotesize\noindent\src{Stability}{long_stability}{27},
-\src{Stability}{stability}{97}, \src{StabilityExample}{stability_example}{36}.}
+\checked{ArticleStability}{Article.stability}{33}
+{\footnotesize\noindent\src{StabilityStatement}{sharp_stability}{13},
+\src{ArticleStability}{Article.outside_iff}{18}.}
 
 \begin{theorem}[The lower window]\label{th:window}
 Let $s\ge0$ be an integer, $n=2k+1+s$ and $k\ge10s+13$. Then
 \[
  c(n,k,4)=S-6U+6 .
 \]
-The maximizers are precisely the completions of intersecting families
-of six $k$-sets on $V$ with covering number at least three. There are
+The maximizers are precisely the families $\starc_x(\G)$, where
+$x\in[n]$ and $\G$ consists of six pairwise intersecting $k$-sets on
+$[n]\dif\{x\}$ with $\tau(\G)\ge3$. There are
 at least $\lfloor k/6\rfloor$ pairwise nonisomorphic maximizers.
 \end{theorem}
-\checked{WindowTheorem}{window_extremal}{48}
+\checked{ArticleStability}{Article.lower_window}{74}
 {\footnotesize\noindent\src{WindowDesigns}{window_many_maximizers}{96}.}
 
 Theorems~\ref{th:main} and \ref{th:window} have different equality
@@ -156,14 +156,24 @@ common parts of the core.
 \paragraph{Related work.}
 The first two covering thresholds lead to the Erd\H os--Ko--Rado and
 Hilton--Milner theorems \cite{EKR,HM}. For covering number three see
-Frankl and Wang \cite{FW} and Kupavskii \cite{K}. The construction and
-the sufficiently-large-$n$ theorem for covering number four are due to
+Frankl and Wang \cite{FW} and Kupavskii \cite{K}. H.~Zhang
+\cite[Theorem 1.3]{HZ} determined the second largest size among
+inclusion-maximal intersecting families with covering number at least
+three. For $k\ge5$ the two candidate sizes coincide at $n=3k-2$.
+The bound applies to our families by maximal extension, which preserves
+the lower bound on the covering number. At $n=2k+1$ it gives
+$S-3(k-1)$, leaving a gap of $3(k-1)$ above Theorem~\ref{th:window}
+for $k\ge13$.
+
+The construction and the sufficiently-large-$n$ theorem for covering number four are due to
 Frankl, Ota and Tokushige \cite[Example 1 and Theorem 1]{FOT}.
 Their assumption is $k\ge9$, $n>n_0(k)$. We trade a larger lower bound
 on $k$ for the full range of $n$ allowed by the construction.
 Our proof uses their reduction to covers and is influenced by the
 peeling argument in \cite{K}. We use the integer form of the diversity
-inequality in \cite[Theorem 2]{KZ}. For covering number five, Frankl and
+inequality in \cite[Theorem 2]{KZ}. For the related problem of
+maximizing diversity itself, see L.~Zhang \cite[Theorem 1.4]{LZ}.
+For covering number five, Frankl and
 Wang \cite{FW5} determine the maximum for $k\ge69$, $n\ge5k^6$.
 Section~\ref{sec:higher} concerns the opposite regime $n=2k+1$.
 
@@ -189,13 +199,21 @@ both it and $x$. This gives a disjoint edge through $x$.
 In particular $\tau(\G_0)=3$ by the description preceding
 \eqref{eq:size}, and $\tau(\cstar)=4$ for $k\ge7$, with cover
 $\{x,x_1,y_1,z_1\}$. Here $\G_0$ is intersecting by the cyclic rule.
+Matching the centres and the corresponding marked and unmarked
+points of the three blocks gives a bijection of supports. It extends
+to a permutation of $[n]$ by matching the unused points. Any permutation preserves
+the edge sizes and intersections and transports covers in both
+directions, so every copy also has covering number exactly four.
+\checked{Article}{Article.copy_admissible}{68}
 \checked{Star}{core_reduction}{138}
 {\footnotesize\noindent\src{Star}{coverAtLeast_star}{72}, \src{Construction}{Config.family_properties}{183}.}
 
 A subfamily $\M\subseteq\G$ minimal subject to $\tau(\M)\ge3$ will be
 called critical. For each $A\in\M$ there is a pair disjoint from $A$
-meeting all other members. Indeed a smaller cover after deleting $A$
-could be extended by one point of $A$ to cover $\M$. Thus $\tau(\M)=3$.
+meeting all other members. Indeed any cover of size at most two
+after deleting $A$ must miss $A$, and adding one point of $A$ gives
+a cover of $\M$. Thus $\tau(\M)=3$. The edge and its private pair
+form one entry of the set-pair system in \cite[Section 1.1]{IKLLS}.
 
 Let $\vnu vr(a_1,\ldots,a_j)$ count the $r$-sets meeting each of
 $j$ disjoint blocks of the indicated sizes on $v$ points. For a list
@@ -284,7 +302,7 @@ $(11k+13)/(10k+14)$. The thirteenth power exceeds $3.16$ for
 $k\ge1000$ (in fact it exceeds $3.4$).
 Furthermore $\bin{n-k+13}{14}\le(12k)^{14}<10^{-6}2^{k-4}\le10^{-6}U$.
 The middle comparison holds at $1000$ and persists since
-$(1+1/k)^{14}<2$. For the last one, use $b\ge2k-3$ and
+$(1+1/k)^{14}<2$. For the last inequality, use $b\ge2k-3$ and
 $\bin{2k-3}{k-2}\ge 2^{k-2}$ by choosing one point in each of $k-2$
 disjoint pairs. This proves part 1.
 
@@ -1044,8 +1062,8 @@ $S-6U+6-\Delta_s$, where
 The loss $\Delta_s$ is positive. At $s=0$ there is such a family of size
 $S-6U+6-(k-2)$.
 \end{theorem}
-\checked{ExactMargins}{window_stability_exact}{48}
-{\footnotesize\noindent\src{WindowExample}{window_seven_example}{13}.}
+\checked{ArticleStability}{Article.lower_window_stability}{98}
+{\footnotesize\noindent\src{ArticleStability}{Article.lower_window_example}{114}.}
 
 \begin{proof}[Proof of Theorems~\ref{th:window} and \ref{th:windowstab}]
 Choose the core at a maximum-degree point. Lemma~\ref{lem:pairs}
@@ -1171,10 +1189,18 @@ Theorem~\ref{th:window}.
 {\footnotesize\noindent\src{HalfDeficits}{half_tau_two_maximum}{36}.}
 
 The sizes $1,3,6$ might suggest a core of ten edges at the next
-threshold. Keeping track of the ground after each deletion yields
-an exponential lower bound.
+threshold. A classical covering bound rules this out. If $\HH$
+has no cover of size $t-1$ on $v$ points, every $(t-1)$-set lies in
+the complement of some edge. The complements therefore form a
+covering design with block size $v-k$ and strength $t-1$.
+In the nested ceilings of Sch\"onheim's bound \cite[Theorem I]{Sch},
+the outer factor $v/(v-k)$ is at least two for $v\le2k$, and the
+remaining factors $(v-i)/(v-k-i)$ exceed two. Starting from one,
+each inner step at least doubles the current integer and adds one.
+This gives the following bounds. We include the direct incidence
+proof to track equality.
 
-\begin{theorem}\label{th:recursion}
+\begin{theorem}[Sch\"onheim bound and regularity]\label{th:recursion}
 Let $\HH$ be an intersecting family of $k$-sets on at most $2k$
 points with $\tau(\HH)\ge t\ge3$. Then
 \[
@@ -1184,7 +1210,7 @@ On strictly fewer than $2k$ points the bound is $2^t-1$.
 Equality in the first bound forces the use of all $2k$ points,
 each belonging to exactly half the edges.
 \end{theorem}
-\checked{HalfRecursion}{half_core_lower}{19}
+\checked{ArticleHigher}{Article.core_size}{30}
 {\footnotesize\noindent\src{HalfEquality}{half_core_regular}{16}.}
 \begin{proof}
 For $t=3$ each point misses at least three edges. On $v$ points
@@ -1213,10 +1239,9 @@ of at least this size satisfying the same intersection and covering
 conditions has exactly $q$ or $q+1$ edges outside each maximum-degree
 point. In particular this holds for all maximizers.
 \end{theorem}
-\checked{HalfRecursion}{higher_half_upper}{127}
-{\footnotesize\noindent\src{HigherCover}{projective_family}{16},
-\src{HalfRecursion}{higher_half_near}{136},
-\src{RoundedCore}{higher_half_all}{186}.}
+\checked{ArticleHigher}{Article.higher_thresholds}{55}
+{\footnotesize\noindent\src{ArticleHigher}{Article.maximum_degree_iff}{21},
+\src{ArticleHigher}{Article.higher_maximizers}{79}.}
 \begin{proof}
 Write $m=\gamma(\F)$, so $m\ge q$ by Theorem~\ref{th:recursion}
 applied to the core. For any $p\le m$ with $p+2\le k$ we have
@@ -1265,7 +1290,7 @@ For $8\mid k$ or $k\ge122$ there is an example of size $S-15(k-1)$.
 For every $k\ge122$, each maximizer has $14$ or $15$ edges
 outside each maximum-degree point.
 \end{corollary}
-\checked{HalfRecursion}{tau_five_improved}{161}
+\checked{ArticleHigher}{Article.threshold_five}{90}
 {\footnotesize\noindent\src{RoundedCore}{tau_five_all}{196}.}
 \begin{proof}
 Take $t=4$ and use $\bin{16}2=120$.
@@ -1321,7 +1346,7 @@ $n$ & $\defi(\G)$ & $n$ & $\defi(\G)$\\
 \bottomrule
 \end{tabular}
 \caption{Deficits $L_*-|\G|$ at $k=20$. The
-\href{\repo/blob/v1.1.0/Tau4Covering/ExampleTable.lean}{explicit cores}
+\href{\repo/blob/v1.2.0/Tau4Covering/ExampleTable.lean}{explicit cores}
 and their counts are checked in Lean.}\label{tab:examples}
 \end{table}
 
@@ -1344,9 +1369,10 @@ required row sums.
 \begin{proposition}
 $c(7,4,4)=c(8,4,4)=35$ and $c(9,4,4)=41$.
 \end{proposition}
-\checked{FourSets}{nine_four_attained}{33}
-{\footnotesize\noindent\href{\repo/blob/v1.1.0/verification/nine/NinePointMaximum.lean\#L9}{\texttt{nine\_four\_exact}}
-and \href{\repo/blob/v1.1.0/docs/nine-points.md}{certificate instructions}.}
+{\footnotesize\noindent\textcolor{ink}{Lean}\enspace
+\href{\repo/blob/v1.2.0/verification/nine/AppendixA.lean\#L7}{\texttt{Article.appendix\_a}},
+\href{\repo/blob/v1.2.0/verification/nine/NinePointMaximum.lean\#L9}{\texttt{nine\_four\_exact}}
+and \href{\repo/blob/v1.2.0/docs/nine-points.md}{certificate instructions}.}
 \begin{proof}
 The first two values follow from Section~\ref{sec:window}.
 On nine points mark five. Take all four-sets using exactly three
@@ -1375,20 +1401,25 @@ clauses and each resolution chain. No solver verdict is assumed.
 \end{proof}
 
 \section{Formal verification and availability}
-The \href{\repo/tree/v1.1.0}{versioned source} pins Lean and mathlib
+The \href{\repo/tree/v1.2.0}{versioned source} pins Lean and mathlib
 to v4.36.0. A family on $n$ labelled points is represented by
-\texttt{Finset (Finset (Fin n))}. A covering threshold means that
-every cover has at least that cardinality. The statement
-\src{Main}{attained_unique_maximum}{56} spells out admissibility and
-the action of a permutation of all $n$ points. The stability
-hypothesis excludes inclusion in any such image. The
-\href{\repo/blob/v1.1.0/docs/results.md}{result index}
+\texttt{Finset (Finset (Fin n))}. The function
+\texttt{Article.c} takes the maximum cardinality over admissible
+families, returning zero for an empty class. All equalities for
+$c(n,k,t)$ here include attainment. A maximizer is an admissible
+family of this cardinality. The stability statements exclude
+containment in any maximizer. A covering threshold $t$ means
+equivalently that every set of size less than $t$ misses an edge.
+\checked{Article}{Article.cover_iff_avoidance}{32}
+\noindent The \href{\repo/blob/v1.2.0/verification/article-types.txt}{printed Lean statements}
+give the quantifiers for the principal results. The
+\href{\repo/blob/v1.2.0/docs/results.md}{result index}
 lists the declarations, including equivalent integer versions of
 rational bounds. Some numerical arguments in Lean use direct
 finite inequalities in place of the analytic estimates above.
 
 With Elan installed, the principal verification commands from a
-checkout of tag \texttt{v1.1.0} are
+checkout of tag \texttt{v1.2.0} are
 \begin{verbatim}
 scripts/verify.sh
 scripts/verify-nine.sh 2
@@ -1411,8 +1442,9 @@ Lean proof terms. Kernel verification checks formal statements
 and their proofs. Interpreting those statements and assessing the
 literature are separate scholarly tasks.
 
+\clearpage
 \begingroup
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \raggedright
 \setlength{\itemsep}{2pt}
 \bibitem{EKR} P.~Erd\H os, C.~Ko and R.~Rado,
@@ -1437,6 +1469,10 @@ with covering number five},
 Some intersection theorems for systems of finite sets,
 \emph{Quart. J. Math. Oxford Ser. (2)} \textbf{18} (1967), 369--384.
 
+\bibitem{IKLLS} E.~Iarovikova, A.~Kupavskii, H.~Liu, I.~Lobatskii and Y.~Shubin,
+Ground sets of intersecting set-pair systems and maximal intersecting families,
+\href{https://arxiv.org/abs/2611.36499}{arXiv:2611.36499} (2026).
+
 \bibitem{K} A.~Kupavskii, Intersecting families with covering number 3,
 \href{https://arxiv.org/abs/2405.02621}{arXiv:2405.02621} (2024).
 
@@ -1444,6 +1480,18 @@ Some intersection theorems for systems of finite sets,
 Regular bipartite graphs and intersecting families,
 \emph{J. Combin. Theory Ser. A} \textbf{155} (2018), 180--189.
 \href{https://arxiv.org/abs/1611.03129}{arXiv:1611.03129}.
+
+\bibitem{Sch} J.~Sch\"onheim,
+\href{https://doi.org/10.2140/pjm.1964.14.1405}{On coverings},
+\emph{Pacific J. Math.} \textbf{14} (1964), 1405--1411.
+
+\bibitem{HZ} H.~Zhang,
+Large maximal intersecting families with covering number at least three,
+\href{https://arxiv.org/abs/2611.00149}{arXiv:2611.00149} (2026).
+
+\bibitem{LZ} L.~Zhang,
+Maximum diversity of intersecting families,
+\href{https://arxiv.org/abs/2612.08871}{arXiv:2612.08871} (2026).
 \end{thebibliography}
 \endgroup
 \end{document}

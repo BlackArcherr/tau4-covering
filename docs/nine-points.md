@@ -39,8 +39,13 @@ The main build proves the reduction and the conditional theorem
 scripts/verify-nine.sh 2
 ```
 
-This optional second build needs a POSIX host, Python 3.10+ and additional time and memory. The argument sets the number of workers. Use 1 for lower peak memory. Each worker uses a single Lean thread and the driver sets a 10,000 MB memory limit per worker by default. Allow several GB of additional disk space. Rerunning the command resumes completed modules under `.lake/nine-kernel/`. For a fully fresh check use a fresh checkout.
+This second build is required for Proposition A.1 and needs a POSIX host, Python 3.10+ and additional time and memory. The argument sets the number of workers. Use 1 for lower peak memory. Each worker uses a single Lean thread and the driver sets a 10,000 MB memory limit per worker by default. Allow several GB of additional disk space. Rerunning the command resumes completed modules under `.lake/nine-kernel/`. For a fully fresh check use a fresh checkout.
 
 The [Python reconstructor](../scripts/nine_kernel/resolution.py) reads the LRAT hints and builds a directed acyclic graph of binary resolution steps. [The emitter](../scripts/nine_kernel/emit.py) writes Lean source. [A Lean command](../scripts/nine_kernel/DeriveRows.lean) constructs ordinary proof terms for these steps and submits each theorem to the kernel. Every step uses the [sound chain rule](../Tau4Covering/Resolution.lean). The input shards check the correspondence of the concrete clauses to the [mathematical encoding](../Tau4Covering/ResolutionInput.lean) by kernel reduction. A wrong clause, variable assignment or resolution step cannot supply the needed proof term.
 
 The two branches produce 13 and 24 resolution modules. The 87 and 72 input shards, their bridges and the terminal declaration are generated in the same run. The script compares the generated conclusion with its checked-in copy and verifies the [axiom list](../verification/nine/axioms.txt). The logical assumptions of the terminal theorem are independent of the Python code and the SAT solver.
+
+
+## Agreement with the paper
+
+[AppendixA.lean](../verification/nine/AppendixA.lean#L7) imports the generated terminal module. The lemma [four_maximum](../Tau4Covering/Article.lean#L110) converts attainment together with the universal upper bound to an equality for `Article.c`. Instantiating it on seven, eight and nine points gives exactly the conjunction printed in Proposition A.1. The proof takes no certificate hypothesis. The [verification script](../scripts/verify-nine.sh) also checks the [axiom list of this conjunction](../verification/nine/appendix-a.txt).
